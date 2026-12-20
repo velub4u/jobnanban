@@ -1,0 +1,1807 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JobNanban · Free job portal for India</title>
+    <meta name="description" content="JobNanban is a free job portal for India. Find jobs near you with salary on every listing, call or WhatsApp employers directly, and post jobs free. English, Tamil and Hindi." />
+    <link rel="canonical" href="https://jobnanban.com/" />
+    <meta name="theme-color" content="#111111" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JobNanban" />
+    <meta property="og:title" content="JobNanban · Free job portal for India" />
+    <meta property="og:description" content="Free for job seekers. Free for employers. Salary on every job, call or WhatsApp employers directly." />
+    <meta property="og:url" content="https://jobnanban.com/" />
+    <meta property="og:image" content="https://jobnanban.com/hero.jpg" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JobNanban · Free job portal for India" />
+    <meta name="twitter:description" content="Free for job seekers. Free for employers. Salary on every job." />
+    <meta name="twitter:image" content="https://jobnanban.com/hero.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      .x-filters { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+      .x-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+      .x-field > span { font: var(--type-label); color: var(--text-primary); }
+      .x-field > span small { font: var(--type-caption); color: var(--text-secondary); }
+      .x-field input, .x-field select, .x-field textarea {
+        width: 100%;
+        min-height: var(--tap);
+        padding: 10px 12px;
+        border: 1px solid var(--stroke-primary);
+        border-radius: var(--r-s);
+        background: var(--fill-primary-on);
+        color: var(--text-primary);
+        font: var(--type-body);
+      }
+      .x-field textarea { min-height: 88px; resize: vertical; }
+      .x-field input:focus-visible, .x-field select:focus-visible, .x-field textarea:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 1px; }
+      .x-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 24px; border-radius: var(--r-m); background: var(--fill-tertiary); }
+      .x-form .x-wide { grid-column: 1 / -1; }
+      .x-check { display: flex; gap: 10px; align-items: flex-start; font: var(--type-small); min-height: var(--tap); cursor: pointer; }
+      .x-check input { width: 20px; height: 20px; margin-top: 1px; flex: none; accent-color: var(--fill-primary); }
+      .x-status { font: var(--type-small); color: var(--text-secondary); min-height: 1.3em; }
+      .x-status.is-error { color: var(--text-primary); }
+      .x-status.is-error::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--fill-system-red); vertical-align: 1px; }
+      .x-count { font: var(--type-small); color: var(--text-secondary); margin-bottom: 12px; }
+      button.btn { cursor: pointer; }
+      button.btn:disabled { opacity: 0.5; cursor: default; }
+      .x-offer { display: flex; flex-direction: column; gap: 10px; }
+      .cards .x-offer h3 { margin-bottom: 0; }
+      .x-offer .x-company { font: var(--type-body-strong); }
+      .x-offer .x-meta { font: var(--type-small); color: var(--text-secondary); overflow-wrap: anywhere; }
+      .x-offer .pill { margin: 0 6px 6px 0; }
+      .x-offer .x-pills { margin-bottom: -6px; }
+      .x-offer .links { margin-top: auto; padding-top: 4px; }
+      .x-inline { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: var(--r-s); background: var(--fill-primary-on); }
+      .x-inline .x-field input, .x-inline .x-field textarea { background: var(--fill-tertiary); }
+      .x-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: var(--type-small); }
+      .x-requests { border-top: 1px solid var(--stroke-primary); padding-top: 10px; }
+      .x-requests > p { font: var(--type-label); margin-bottom: 6px; }
+      .cards .x-requests li { font: var(--type-small); overflow-wrap: anywhere; }
+      .x-requests li small { display: block; color: var(--text-secondary); }
+      .x-field[hidden] { display: none; }
+      .x-filters.x-five { grid-template-columns: 2fr repeat(4, 1fr); }
+      .x-offer .x-desc { font: var(--type-small); white-space: pre-line; overflow-wrap: anywhere; }
+      .x-offer .dot { margin: 0; }
+      @media (max-width: 899px) { .x-filters, .x-filters.x-five { grid-template-columns: 1fr 1fr; } .x-filters .x-field:first-child { grid-column: 1 / -1; } }
+      @media (max-width: 599px) { .x-form { grid-template-columns: 1fr; padding: 18px; } .x-filters { grid-template-columns: 1fr; } }
+
+      /* Language switch */
+      .x-lang { justify-self: end; display: flex; gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--fill-tertiary); }
+      .x-lang button { min-height: var(--tap); padding: 0 14px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--text-secondary); font: var(--type-label); cursor: pointer; }
+      .x-lang button[aria-pressed="true"] { background: var(--fill-primary-on); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--stroke-primary); }
+      .x-lang button:focus-visible, .x-cat:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+
+      /* Hero buttons */
+      .x-hero-btns .btn { min-height: var(--tap); padding-inline: 18px; font: var(--type-label); }
+      .x-hero-btns .x-primary { background: var(--fill-primary); color: var(--text-primary-on); border-color: var(--fill-primary); }
+
+      /* Sticky search bar */
+      .x-searchbar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 76px); z-index: 15; display: flex; gap: 8px; align-items: center; padding: 10px 0; margin-bottom: 8px; background: var(--fill-primary-on); border-bottom: 1px solid var(--stroke-secondary); }
+      .x-searchbar input { flex: 1; min-width: 0; min-height: 48px; padding: 10px 14px; border: 1px solid var(--stroke-primary); border-radius: var(--r-pill); background: var(--fill-tertiary); color: var(--text-primary); font: var(--type-body); }
+      .x-searchbar input:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 1px; }
+      .x-searchbar .btn { min-height: 48px; border-radius: var(--r-pill); padding-inline: 16px; font: var(--type-label); }
+      #jf-toggle { display: none; }
+      .x-cats { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 0 12px; }
+      .x-cats::-webkit-scrollbar { display: none; }
+      .x-cat { flex: none; min-height: var(--tap); padding: 0 16px; border: 1px solid var(--stroke-secondary); border-radius: var(--r-pill); background: var(--fill-tertiary); color: var(--text-primary); font: var(--type-label); cursor: pointer; white-space: nowrap; }
+      .x-cat[aria-pressed="true"] { background: var(--fill-primary); color: var(--text-primary-on); border-color: var(--fill-primary); }
+      .x-filters.x-seven { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .x-filters .x-check { align-self: end; padding: 10px 0; }
+      .x-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+      @media (max-width: 899px) {
+        #jf-toggle { display: inline-flex; }
+        .x-filters.x-seven { grid-template-columns: 1fr 1fr; }
+        .x-filters.x-seven .x-field:first-child { grid-column: auto; }
+        .x-filters.is-collapsed { display: none; }
+      }
+      @media (max-width: 599px) { .x-searchbar { top: calc(env(safe-area-inset-top, 0px) + 70px); } }
+
+      /* Job cards */
+      .x-job .x-salary { font: var(--type-body-strong); }
+      .x-job .x-flags { display: flex; flex-wrap: wrap; gap: 6px; }
+      .x-job .x-company { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+      .x-job .links .btn { min-height: var(--tap); }
+      .x-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 14px; padding: 14px 16px; border-radius: var(--r-s); background: var(--fill-primary-on); font: var(--type-small); }
+      .x-dl dt { color: var(--text-secondary); }
+      .x-dl dd { overflow-wrap: anywhere; white-space: pre-line; }
+      @media (max-width: 599px) { .x-dl { grid-template-columns: 1fr; gap: 2px; } .x-dl dd { margin-bottom: 8px; } }
+
+      /* Post form extras */
+      .x-form h3 { grid-column: 1 / -1; font: var(--type-heading); margin-top: 8px; }
+      .x-form h3:first-child { margin-top: 0; }
+      .x-form .x-hint { grid-column: 1 / -1; margin-top: -8px; }
+      .x-preview { display: grid; gap: 12px; margin-top: 16px; padding: 20px; border: 1px dashed var(--stroke-primary); border-radius: var(--r-m); }
+      .x-preview > .x-job { padding: 20px; border-radius: var(--r-m); background: var(--fill-tertiary); }
+      .x-key { display: grid; gap: 10px; margin-top: 16px; padding: 20px; border-radius: var(--r-m); background: var(--fill-tertiary); }
+      .x-key__code { font: var(--type-title); letter-spacing: 0.08em; overflow-wrap: anywhere; }
+      .x-manage { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: end; max-width: 640px; }
+      @media (max-width: 599px) { .x-manage { grid-template-columns: 1fr 1fr; } .x-manage .x-field { grid-column: 1 / -1; } }
+      .x-sub { margin-top: 32px; }
+      .x-sub > h3 { font: var(--type-heading); margin-bottom: 4px; }
+      .x-sub > p.fineprint { margin-bottom: 12px; }
+      .x-owner-login { max-width: 640px; }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <div class="x-lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang="ta" aria-pressed="false" lang="ta">தமிழ்</button>
+          <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+        </div>
+
+        <section class="hero">
+          <img class="hero__img" src="hero.jpg" alt="An employee handing a resume to a candidate in a Chennai office" />
+          <div class="hero__copy">
+            <p class="hero__eyebrow">JobNanban</p>
+            <h1 data-t="hero_title">Your friend for jobs</h1>
+            <p class="hero__sub" data-t="hero_sub">Free for job seekers. Free for employers. No fees, ever.</p>
+            <div class="links x-hero-btns">
+              <a class="btn x-primary" href="#jobs" id="hero-find" data-t="btn_find">Find a job</a>
+              <a class="btn" href="#post-job" data-t="btn_post">Post a job free</a>
+            </div>
+            <p class="hero__meta" data-t="hero_meta">Every industry · Jobs across India · Referrals from people who work there</p>
+          </div>
+        </section>
+
+        <section class="stats" aria-live="polite">
+          <div class="stat"><span class="stat__fig" id="stat-jobs">–</span><span class="stat__label" data-t="stat_jobs">Open jobs</span></div>
+          <div class="stat"><span class="stat__fig" id="stat-cities">–</span><span class="stat__label" data-t="stat_cities">Cities</span></div>
+          <div class="stat"><span class="stat__fig" id="stat-employers">–</span><span class="stat__label" data-t="stat_employers">Employers</span></div>
+        </section>
+
+        <section class="section" id="why">
+          <div class="head">
+            <h2 data-t="why_h">Why JobNanban: free, direct, and clear on pay.</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3 data-t="why1_h">Post jobs free</h3>
+              <p data-t="why1_p">Many portals charge employers, such as Apna from ₹699 and WorkIndia ₹2,350 per 30 days. Here it is ₹0.</p>
+            </div>
+            <div>
+              <h3 data-t="why2_h">Jobs stay live 45 days</h3>
+              <p data-t="why2_p">Every listing stays up for 45 days, then hides itself, so the board stays fresh.</p>
+            </div>
+            <div>
+              <h3 data-t="why3_h">Salary on every job</h3>
+              <p data-t="why3_p">Employers must give a salary range before a job goes live.</p>
+            </div>
+            <div>
+              <h3 data-t="why4_h">Call or WhatsApp directly</h3>
+              <p data-t="why4_p">Reach the employer yourself. No middleman, no app to install.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="jobs" data-nav="Jobs">
+          <div class="head">
+            <h2 data-t="jobs_h">Find a job near you.</h2>
+            <p class="head__sub" data-t="jobs_sub">Search by title, company or skill. Every listing stays up for 45 days; 3 reports hide it.</p>
+          </div>
+          <div class="x-searchbar" role="search">
+            <input id="jf-q" type="search" aria-label="Search jobs" placeholder="Job title, company or skill" data-tp="search_ph" enterkeyhint="search" />
+            <button class="btn" type="button" id="jf-toggle" aria-expanded="false" aria-controls="jf-panel" data-t="filters">Filters</button>
+          </div>
+          <div class="x-cats" id="jf-cats" role="group" aria-label="Categories"></div>
+          <div class="x-filters x-seven is-collapsed" id="jf-panel">
+            <label class="x-field"><span data-t="f_city">City</span>
+              <select id="jf-location"><option value="" data-t="any">Any</option></select>
+            </label>
+            <label class="x-field"><span data-t="f_industry">Industry</span>
+              <select id="jf-industry">
+                <option value="" data-t="any">Any</option>
+                <option>IT/Software</option><option>Manufacturing</option><option>Banking/Finance</option>
+                <option>Healthcare</option><option>Sales/Marketing</option><option>Education</option>
+                <option>Retail</option><option>Logistics</option><option>Hospitality</option>
+                <option>Government</option><option>Other</option>
+              </select>
+            </label>
+            <label class="x-field"><span data-t="f_exp">Experience</span>
+              <select id="jf-level">
+                <option value="" data-t="any">Any</option>
+                <option>Fresher</option><option>1-3 yrs</option><option>3-5 yrs</option><option>5+ yrs</option>
+              </select>
+            </label>
+            <label class="x-field"><span data-t="f_type">Job type</span>
+              <select id="jf-type">
+                <option value="" data-t="any">Any</option>
+                <option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option>
+                <option>Work from home</option><option>Walk-in</option>
+              </select>
+            </label>
+            <label class="x-field"><span data-t="f_salary">Salary per month</span>
+              <select id="jf-salary">
+                <option value="" data-t="any">Any</option>
+                <option value="0-15000">Up to ₹15,000</option>
+                <option value="15000-25000">₹15,000–25,000</option>
+                <option value="25000-50000">₹25,000–50,000</option>
+                <option value="50000-">₹50,000+</option>
+              </select>
+            </label>
+            <label class="x-field"><span data-t="f_posted">Posted</span>
+              <select id="jf-posted">
+                <option value="" data-t="any_time">Any time</option>
+                <option value="0" data-t="today">Today</option>
+                <option value="7" data-t="d7">Last 7 days</option>
+                <option value="30" data-t="d30">Last 30 days</option>
+              </select>
+            </label>
+            <label class="x-field"><span data-t="sort">Sort by</span>
+              <select id="jf-sort">
+                <option value="new" data-t="sort_new">Newest</option>
+                <option value="salary" data-t="sort_sal">Highest salary</option>
+              </select>
+            </label>
+            <label class="x-check"><input type="checkbox" id="jf-verified" /><span data-t="f_verified">Verified employers only</span></label>
+          </div>
+          <div class="x-bar">
+            <p class="x-count" id="jobs-count" aria-live="polite"></p>
+            <button class="btn" type="button" id="jf-clear" hidden data-t="clear">Clear filters</button>
+          </div>
+          <p class="x-status" id="jobs-status" aria-live="polite"></p>
+          <div class="cards" id="jobs-board"></div>
+          <div class="aside" id="jobs-empty" hidden>
+            <h3 data-t="empty_h">Be the first to post a job</h3>
+            <p class="fineprint" data-t="empty_p">No jobs yet. Posting is free, always.</p>
+            <div class="links" style="margin-top: 12px"><a class="btn" href="#post-job" data-t="btn_post">Post a job free</a></div>
+          </div>
+          <div class="aside" id="jobs-nomatch" hidden>
+            <h3 data-t="nomatch_h">No jobs match these filters</h3>
+            <p class="fineprint" data-t="nomatch_p">Try another category, city or salary, or clear the filters.</p>
+          </div>
+        </section>
+
+        <section class="section" id="post-job" data-nav="Post a job">
+          <div class="head">
+            <h2 data-t="post_h">Post a job free.</h2>
+            <p class="head__sub" data-t="post_sub">For employers and recruiters. Salary is required. Your job stays live for 45 days, and you get a key code to edit or close it.</p>
+          </div>
+          <div class="x-form" id="job-form">
+            <h3 data-t="g_job">The job</h3>
+            <label class="x-field"><span><span data-t="l_company">Company name</span></span><input id="j-company" maxlength="80" autocomplete="organization" /></label>
+            <label class="x-field"><span><span data-t="l_role">Job title</span></span><input id="j-role" maxlength="100" placeholder="e.g. Accounts Executive" /></label>
+            <label class="x-field"><span><span data-t="l_category">Category</span></span>
+              <select id="j-category">
+                <option>IT</option><option>Sales</option><option>Driver</option><option>Delivery</option><option>Manufacturing</option>
+                <option>Accounts</option><option>Healthcare</option><option>Teaching</option><option>Retail</option><option>BPO</option>
+                <option>Walk-ins</option><option selected>Other</option>
+              </select>
+            </label>
+            <label class="x-field"><span><span data-t="f_industry">Industry</span></span>
+              <select id="j-industry">
+                <option>IT/Software</option><option>Manufacturing</option><option>Banking/Finance</option>
+                <option>Healthcare</option><option>Sales/Marketing</option><option>Education</option>
+                <option>Retail</option><option>Logistics</option><option>Hospitality</option>
+                <option>Government</option><option selected>Other</option>
+              </select>
+            </label>
+            <label class="x-field"><span><span data-t="f_type">Job type</span></span>
+              <select id="j-type"><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option><option>Work from home</option><option>Walk-in</option></select>
+            </label>
+            <label class="x-field"><span><span data-t="f_exp">Experience</span></span>
+              <select id="j-level"><option>Fresher</option><option>1-3 yrs</option><option>3-5 yrs</option><option>5+ yrs</option></select>
+            </label>
+            <label class="x-field"><span><span data-t="l_education">Education</span></span>
+              <select id="j-education"><option>Any</option><option>Below 10th</option><option>10th pass</option><option>12th pass</option><option>ITI / Diploma</option><option>Graduate</option><option>Post-graduate</option></select>
+            </label>
+            <label class="x-field"><span><span data-t="l_openings">Openings</span></span><input id="j-openings" type="number" min="1" max="999" value="1" inputmode="numeric" /></label>
+            <label class="x-field"><span><span data-t="l_smin">Salary from</span> <small>₹ / month</small></span><input id="j-smin" type="number" min="1000" step="500" inputmode="numeric" placeholder="15000" /></label>
+            <label class="x-field"><span><span data-t="l_smax">Salary to</span> <small>₹ / month</small></span><input id="j-smax" type="number" min="1000" step="500" inputmode="numeric" placeholder="22000" /></label>
+            <label class="x-field x-wide"><span><span data-t="l_skills">Skills</span> <small data-t="l_skills_hint">Separate with commas</small></span><input id="j-skills" maxlength="200" placeholder="Tally, GST filing, MS Excel" /></label>
+            <p class="x-wide x-pills" id="j-skills-pills" aria-hidden="true"></p>
+            <label class="x-field x-wide"><span><span data-t="l_desc">Job description</span> <small id="j-desc-count">0/1000</small></span><textarea id="j-desc" maxlength="1000" placeholder="What the job involves and who should apply"></textarea></label>
+            <label class="x-field"><span><span data-t="l_shift">Shift timings</span> <small data-t="optional">Optional</small></span><input id="j-shift" maxlength="80" placeholder="9:30 AM – 6:30 PM, Mon–Sat" /></label>
+            <label class="x-field"><span><span data-t="l_lastdate">Last date to apply</span> <small data-t="optional">Optional</small></span><input id="j-lastdate" type="date" /></label>
+            <label class="x-check x-wide"><input type="checkbox" id="j-urgent" /><span data-t="l_urgent">Urgent hiring: show an Urgent tag</span></label>
+
+            <h3 data-t="g_where">Where and how to reach you</h3>
+            <label class="x-field"><span><span data-t="f_city">City</span></span><input id="j-location" maxlength="60" placeholder="Coimbatore" /></label>
+            <label class="x-field"><span><span data-t="l_address">Full address</span> <small data-t="optional">Optional</small></span><input id="j-address" maxlength="200" placeholder="Street, area, pincode" /></label>
+            <label class="x-field"><span><span data-t="l_phone">Contact phone</span></span><input id="j-phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="98765 43210" /></label>
+            <label class="x-field"><span><span data-t="l_email">Contact email</span> <small data-t="optional">Optional</small></span><input id="j-email" type="email" maxlength="120" autocomplete="email" /></label>
+            <label class="x-check x-wide"><input type="checkbox" id="j-wa" checked /><span data-t="l_wa">This number is on WhatsApp</span></label>
+            <label class="x-field"><span><span data-t="l_mode">How to apply</span></span>
+              <select id="j-mode">
+                <option value="contact" data-t="m_contact">Call, WhatsApp or email us</option>
+                <option value="here" data-t="m_here">Also take applications on this site</option>
+                <option value="link" data-t="m_link">Also link our careers page</option>
+              </select>
+            </label>
+            <label class="x-field" id="j-url-field"><span><span data-t="l_url">Careers-page link</span> <small>https://</small></span><input id="j-url" type="url" maxlength="500" placeholder="https://careers.yourcompany.com/jobs/..." /></label>
+
+            <h3><span data-t="g_walkin">Walk-in interview</span> · <span data-t="optional">Optional</span></h3>
+            <label class="x-field"><span><span data-t="l_wdate">Walk-in date</span></span><input id="j-wdate" type="date" /></label>
+            <label class="x-field"><span><span data-t="l_wtime">Walk-in time</span></span><input id="j-wtime" maxlength="40" placeholder="10 AM – 1 PM" /></label>
+
+            <div class="x-wide links" style="align-items: center">
+              <button class="btn" type="button" id="j-preview" data-t="btn_preview">Preview job</button>
+              <button class="btn" type="button" id="j-cancel-edit" hidden data-t="btn_cancel_edit">Cancel edit</button>
+              <p class="x-status" id="job-post-status" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="x-preview" id="j-preview-box" hidden>
+            <p class="fineprint" data-t="preview_note">This is how seekers will see your job. Check it, then publish.</p>
+            <div class="x-job x-offer" id="j-preview-card"></div>
+            <div class="links">
+              <button class="btn" type="button" id="j-submit" data-t="btn_publish">Publish job</button>
+              <button class="btn" type="button" id="j-back" data-t="btn_back">Keep editing</button>
+            </div>
+            <p class="x-status" id="job-publish-status" aria-live="polite"></p>
+          </div>
+          <div class="x-key" id="j-keybox" hidden>
+            <p><strong data-t="key_head">Your job is live. Save this key code.</strong></p>
+            <p class="x-key__code" id="j-keycode"></p>
+            <p class="fineprint" data-t="key_note">You need it to edit or close this job later, from any phone. We cannot show it again.</p>
+            <div class="links"><button class="btn" type="button" id="j-keycopy" data-t="btn_copy_key">Copy key code</button></div>
+          </div>
+
+          <div class="x-sub" id="manage">
+            <h3 data-t="manage_h">Edit or close a job you posted</h3>
+            <p class="fineprint" data-t="manage_p">Enter the key code you got after posting. Close the job once you have hired.</p>
+            <div class="x-manage">
+              <label class="x-field"><span data-t="l_key">Key code</span><input id="m-key" maxlength="13" autocapitalize="characters" autocomplete="off" placeholder="ABC123-XYZ789" /></label>
+              <button class="btn" type="button" id="m-edit" data-t="btn_edit">Edit job</button>
+              <button class="btn" type="button" id="m-close" data-t="btn_close">Close job</button>
+            </div>
+            <div class="x-confirm" id="m-confirm" hidden style="margin-top: 10px">
+              <span id="m-confirm-text"></span>
+              <button class="btn" type="button" id="m-yes" data-t="yes_close">Yes, close it</button>
+              <button class="btn" type="button" id="m-no" data-t="cancel">Cancel</button>
+            </div>
+            <p class="x-status" id="m-status" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="section" id="saved" data-nav="Saved">
+          <div class="head">
+            <h2 data-t="saved_h">Your saved jobs.</h2>
+            <p class="head__sub" data-t="saved_sub">Tap Save on any job to keep it here. Saved on this phone or computer only.</p>
+          </div>
+          <ul class="checklist" id="saved-list"></ul>
+          <p class="fineprint" id="saved-empty" data-t="saved_empty">No saved jobs yet.</p>
+        </section>
+
+        <section class="section" id="alerts" data-nav="Alerts">
+          <div class="head">
+            <h2 data-t="alert_h">Get notified about new jobs.</h2>
+            <p class="head__sub" data-t="alert_sub">Sign up with your city and the kind of work you want. Your details stay private, and you can remove your sign-up anytime.</p>
+          </div>
+          <div class="x-form" id="alert-form">
+            <label class="x-field"><span data-t="l_name">Your name</span><input id="a-name" maxlength="80" autocomplete="name" /></label>
+            <label class="x-field"><span data-t="l_contact">Phone or email</span><input id="a-contact" maxlength="120" autocomplete="tel" /></label>
+            <label class="x-field"><span data-t="f_city">City</span><input id="a-city" maxlength="60" placeholder="Chennai" /></label>
+            <label class="x-field"><span data-t="l_category">Category</span>
+              <select id="a-category">
+                <option value="" data-t="any">Any</option>
+                <option>IT</option><option>Sales</option><option>Driver</option><option>Delivery</option><option>Manufacturing</option>
+                <option>Accounts</option><option>Healthcare</option><option>Teaching</option><option>Retail</option><option>BPO</option>
+                <option>Walk-ins</option><option>Other</option>
+              </select>
+            </label>
+            <label class="x-check x-wide"><input type="checkbox" id="a-consent" /><span data-t="a_consent">I agree JobNanban may contact me about jobs, and I can ask to be removed anytime.</span></label>
+            <div class="x-wide links" style="align-items: center">
+              <button class="btn" type="button" id="a-submit" data-t="btn_alert">Get notified</button>
+              <p class="x-status" id="alert-status" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="x-sub" id="my-alerts" hidden>
+            <h3 data-t="my_alerts">Your sign-ups</h3>
+            <ul class="checklist" id="my-alerts-list"></ul>
+          </div>
+        </section>
+
+        <section class="section" id="offers" data-nav="Referrals">
+          <div class="head">
+            <h2 data-t="ref_h">Referrals from people who work there.</h2>
+            <p class="head__sub">Filter by industry, experience and location, or search by company or role.</p>
+          </div>
+          <div class="x-filters" role="search">
+            <label class="x-field"><span>Search</span><input id="f-q" type="search" placeholder="Company or role" /></label>
+            <label class="x-field"><span>Industry</span>
+              <select id="f-industry">
+                <option value="">All industries</option>
+                <option>IT/Software</option><option>Manufacturing</option><option>Banking/Finance</option>
+                <option>Healthcare</option><option>Sales/Marketing</option><option>Other</option>
+              </select>
+            </label>
+            <label class="x-field"><span>Experience</span>
+              <select id="f-level">
+                <option value="">All levels</option>
+                <option>Fresher</option><option>1-3 yrs</option><option>3-6 yrs</option><option>6+ yrs</option>
+              </select>
+            </label>
+            <label class="x-field"><span>Location</span>
+              <select id="f-location"><option value="">All locations</option></select>
+            </label>
+          </div>
+          <p class="x-count" id="board-count" aria-live="polite"></p>
+          <p class="x-status" id="board-status" aria-live="polite"></p>
+          <div class="cards" id="board"></div>
+          <div class="aside" id="board-empty" hidden>
+            <h3>Be the first to post a referral</h3>
+            <p class="fineprint">No offers yet. If your company is hiring, post an opening and help a fresher get in.</p>
+            <div class="links" style="margin-top: 12px"><a class="btn" href="#post">Post a referral</a></div>
+          </div>
+          <div class="aside" id="board-nomatch" hidden>
+            <h3>No offers match these filters</h3>
+            <p class="fineprint">Try another industry, level or location, or clear the search.</p>
+          </div>
+        </section>
+
+        <section class="section" id="post">
+          <div class="head">
+            <h2 data-t="refpost_h">Post a referral offer.</h2>
+            <p class="head__sub">For a real opening at your own company. Requests reach only you.</p>
+          </div>
+          <div class="x-form" id="post-form">
+            <label class="x-field"><span>Company name</span><input id="p-company" maxlength="80" autocomplete="organization" /></label>
+            <label class="x-field"><span>Role title</span><input id="p-role" maxlength="100" placeholder="e.g. Graduate Engineer Trainee" /></label>
+            <label class="x-field"><span>Location <small>City or Remote</small></span><input id="p-location" maxlength="60" placeholder="Chennai" /></label>
+            <label class="x-field"><span>Industry</span>
+              <select id="p-industry">
+                <option>IT/Software</option><option>Manufacturing</option><option>Banking/Finance</option>
+                <option>Healthcare</option><option>Sales/Marketing</option><option>Other</option>
+              </select>
+            </label>
+            <label class="x-field"><span>Experience level</span>
+              <select id="p-level"><option>Fresher</option><option>1-3 yrs</option><option>3-6 yrs</option><option>6+ yrs</option></select>
+            </label>
+            <label class="x-field"><span>Referrals you can give</span><input id="p-slots" type="number" min="1" max="50" value="1" inputmode="numeric" /></label>
+            <label class="x-field x-wide"><span>Official careers-page job link <small>Required, starts with https://</small></span><input id="p-url" type="url" maxlength="500" placeholder="https://careers.yourcompany.com/jobs/..." /></label>
+            <label class="x-field"><span>Your first name</span><input id="p-name" maxlength="40" autocomplete="given-name" /></label>
+            <label class="x-field"><span>Your contact <small>Email or LinkedIn</small></span><input id="p-contact" maxlength="200" /></label>
+            <div class="x-wide links" style="align-items: center">
+              <button class="btn" type="button" id="p-submit">Post offer</button>
+              <p class="x-status" id="post-status" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="how">
+          <div class="head">
+            <h2 data-t="how_h">Two ways in: looking for work, or hiring.</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3 data-t="how_seek">For job seekers</h3>
+              <ul>
+                <li>Search jobs, save the ones you like, and set up alerts.</li>
+                <li>Call or WhatsApp the employer, apply here, or request a referral from someone who works there.</li>
+                <li>Free, always. Nothing to pay, ever.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 data-t="how_emp">For employers</h3>
+              <ul>
+                <li>Post a job free, with salary and your contact number.</li>
+                <li>Take calls and WhatsApp messages, applications here, or link your careers page.</li>
+                <li>Edit or close the job anytime with your key code.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="safety" data-nav="Safety">
+          <div class="head">
+            <h2 data-t="safety_h">Stay safe: five red flags of a fake job.</h2>
+            <p class="head__sub" data-t="safety_sub">If you see any of these, stop and report the job.</p>
+          </div>
+          <div class="cards">
+            <div><h3 data-t="rf1_h">Asks for fees or a deposit</h3><p data-t="rf1_p">Registration, training, uniform or "security" charges. Real employers never ask.</p></div>
+            <div><h3 data-t="rf2_h">Asks for OTP or bank details</h3><p data-t="rf2_p">Never share an OTP, UPI PIN, card number or net-banking password.</p></div>
+            <div><h3 data-t="rf3_h">Salary too good to be true</h3><p data-t="rf3_p">₹50,000 a month for a part-time fresher job from home is a warning sign.</p></div>
+            <div><h3 data-t="rf4_h">No company address</h3><p data-t="rf4_p">Ask where the office is. A real employer can tell you, and you can check it on a map.</p></div>
+            <div><h3 data-t="rf5_h">Interview only on chat</h3><p data-t="rf5_p">No call, no video, no office visit: just Telegram or WhatsApp chat. Be careful.</p></div>
+          </div>
+          <div class="aside" style="margin-top: 16px">
+            <h3 data-t="report_h">How to report</h3>
+            <p class="fineprint" data-t="report_p">Tap Report on the job card. Three reports hide a job from the board until we check it. For anything urgent, email bhavanihere369@gmail.com. If you lost money, call the cyber crime helpline 1930 or file at cybercrime.gov.in.</p>
+          </div>
+          <h3 style="font: var(--type-heading); margin: 32px 0 12px" data-t="promise_h">Our safety promise</h3>
+          <ul class="checklist">
+            <li><span class="checklist__item">We never charge job seekers, for anything.</span></li>
+            <li><span class="checklist__item">Employers never ask for fees, deposits or training charges. <small>If one does, report it.</small></span></li>
+            <li><span class="checklist__item">Every referral offer must link to the company's official careers page.</span></li>
+            <li><span class="checklist__item">Never pay anyone who asks for money for a job or referral. <small>Report the listing: 3 reports hide it.</small></span></li>
+            <li><span class="checklist__item">Your details go only to the employer or referrer you choose, and the site owner. <small>Ask for deletion anytime.</small></span></li>
+            <li><span class="checklist__item">Indian jobs only. <small>JobNanban lists jobs in India. We do not list Gulf or overseas jobs.</small></span></li>
+          </ul>
+        </section>
+
+        <section class="section" id="faq" data-nav="FAQ">
+          <div class="head">
+            <h2 data-t="faq_h">Questions people ask.</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>Is it free?</h3>
+              <p>Yes. Free for job seekers and free for employers to post. No fees, ever.</p>
+            </div>
+            <div>
+              <h3>How long do listings stay?</h3>
+              <p>45 days from posting, then they hide by themselves. A job reported by 3 people hides sooner.</p>
+            </div>
+            <div>
+              <h3>What does Verified mean?</h3>
+              <p>Jobs marked Verified were checked by the JobNanban team.</p>
+            </div>
+            <div>
+              <h3>How do I remove my job?</h3>
+              <p>Enter your key code under "Edit or close a job you posted" and tap Close job. On the phone or computer you posted from, the Remove job button on the card works too.</p>
+            </div>
+            <div>
+              <h3>Who can post jobs?</h3>
+              <p>Any employer or recruiter. No sign-up needed. A salary range and a contact number are required.</p>
+            </div>
+            <div>
+              <h3>Do referrals guarantee a job?</h3>
+              <p>No. The company decides who it hires.</p>
+            </div>
+            <div>
+              <h3>Why would employees refer?</h3>
+              <p>Many companies pay their own employees a referral bonus.</p>
+            </div>
+            <div>
+              <h3>How do I delete my data?</h3>
+              <p>Email Nakhla Web Studio at <a class="link" href="mailto:bhavanihere369@gmail.com">bhavanihere369@gmail.com</a>. You can also withdraw an application or request from its listing, or remove your job alert.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="owner" hidden>
+          <div class="head">
+            <p class="head__eyebrow">Only the owner sees this</p>
+            <h2>Owner view: reports and alert subscribers.</h2>
+            <p class="head__sub">Toggle the Verified badge on each job card. Reported listings, including the hidden ones, are below.</p>
+          </div>
+          <div class="x-sub x-owner-login" id="owner-login" style="margin-top: 0">
+            <div class="x-manage">
+              <label class="x-field"><span>Owner passcode</span><input id="owner-pass" type="password" maxlength="100" autocomplete="current-password" /></label>
+              <button class="btn" type="button" id="owner-open">Open owner view</button>
+            </div>
+          </div>
+          <p class="x-status" id="owner-status" aria-live="polite"></p>
+          <div id="owner-content" hidden>
+          <div class="links" style="margin-bottom: 8px"><button class="btn" type="button" id="owner-lock">Lock owner view</button></div>
+          <div class="x-sub" style="margin-top: 0">
+            <h3>Reported listings</h3>
+            <p class="fineprint" id="owner-reports-empty">No reports.</p>
+            <div class="table-wrap" id="owner-reports-wrap" hidden>
+              <table>
+                <thead><tr><th scope="col">Listing</th><th scope="col">Type</th><th scope="col">Reports</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+                <tbody id="owner-reports"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="x-sub">
+            <h3>Job alert subscribers</h3>
+            <p class="fineprint" id="owner-alerts-empty">No subscribers yet.</p>
+            <div class="table-wrap" id="owner-alerts-wrap" hidden>
+              <table>
+                <thead><tr><th scope="col">Name</th><th scope="col">Contact</th><th scope="col">City</th><th scope="col">Category</th><th scope="col">Joined</th><th scope="col">Action</th></tr></thead>
+                <tbody id="owner-alerts"></tbody>
+              </table>
+            </div>
+          </div>
+          </div>
+        </section>
+      </main>
+      <footer class="foot">
+        <p>JobNanban, a Nakhla Web Studio service. Proprietor: Bhavani P. UDYAM-TN-02-0528508. Contact: <a class="link" href="mailto:bhavanihere369@gmail.com">bhavanihere369@gmail.com</a></p>
+        <nav aria-label="Back to sections" data-auto></nav>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      (function () {
+        var state = { jobs: [], offers: [], isOwner: false, signedIn: false };
+        var openForm = null; // offer id whose request form is open
+        var openApply = null; // job id whose application form is open
+        var jobsStatus = document.getElementById("jobs-status");
+        var jobPostStatus = document.getElementById("job-post-status");
+        var confirming = null; // {id, kind}
+        var board = document.getElementById("board");
+        var boardStatus = document.getElementById("board-status");
+        var postStatus = document.getElementById("post-status");
+        var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+        // ---------- Backend: Supabase (rpc calls to SECURITY DEFINER functions) ----------
+        var SUPABASE_URL = "https://rpyiuffglvuetatkdfsp.supabase.co";
+        var SUPABASE_KEY = "sb_publishable_iTy8fdEghOEWW5cE2opt4A_66a1zHsz";
+        var sb = null;
+        try {
+          if (window.supabase && window.supabase.createClient) {
+            sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+              auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+            });
+          }
+        } catch (e) { sb = null; }
+        function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+        function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+        function randomHex(n) {
+          var out = "", buf = new Uint8Array(n);
+          if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf);
+          else for (var i = 0; i < n; i++) buf[i] = Math.floor(Math.random() * 256);
+          for (var k = 0; k < n; k++) out += ("0" + buf[k].toString(16)).slice(-2);
+          return out;
+        }
+        // A random id for this phone or computer: it marks the jobs, offers, applications and sign-ups made here.
+        var DEVICE = lsGet("jn-device");
+        if (!DEVICE || !/^[A-Za-z0-9-]{8,64}$/.test(DEVICE)) { DEVICE = "d-" + randomHex(16); lsSet("jn-device", DEVICE); }
+        function getOwnerPass() { try { return sessionStorage.getItem("jn-owner") || ""; } catch (e) { return ""; } }
+        function setOwnerPass(v) { try { if (v) sessionStorage.setItem("jn-owner", v); else sessionStorage.removeItem("jn-owner"); } catch (e) {} }
+        function call(fn, input) {
+          if (!sb) return Promise.reject({ code: "offline" });
+          var p = {};
+          Object.keys(input || {}).forEach(function (k) { p[k] = input[k]; });
+          p.device = DEVICE;
+          var op = getOwnerPass();
+          if (op) p.owner_pass = op;
+          return Promise.resolve(sb.rpc(fn, { p: p })).then(function (res) {
+            if (res && res.error) {
+              if (res.error.code === "P0001") return { outcome: "refused", refusal: res.error.message };
+              throw { code: "network", detail: res.error };
+            }
+            var d = res ? res.data : null;
+            if (d && d.ok === false) return { outcome: "refused", refusal: d.error || "That could not be done." };
+            return { outcome: "ok", data: d };
+          }, function (err) { throw { code: "network", detail: err }; });
+        }
+        var API = {
+          load: function () {
+            return call("jn_get_state", {}).then(function (r) {
+              if (r.outcome !== "ok") return r;
+              var d = r.data || {};
+              if (!d.isOwner && getOwnerPass()) { setOwnerPass(""); ownerNotice = "That owner passcode did not work."; }
+              return { outcome: "saved", data: { jobs: d.jobs || [], offers: d.offers || [], isOwner: !!d.isOwner,
+                myAlerts: d.myAlerts || [], alerts: d.alerts || [], reported: d.reported || [] } };
+            });
+          },
+          run: function (action, input) {
+            return call("jn_" + action, input).then(function (r) { return r.outcome === "ok" ? API.load() : r; });
+          }
+        };
+        var ownerNotice = "";
+        function app() { return sb ? API : null; }
+        function el(tag, cls, text) {
+          var n = document.createElement(tag);
+          if (cls) n.className = cls;
+          if (text != null) n.textContent = text;
+          return n;
+        }
+        function button(text, onClick) {
+          var b = el("button", "btn", text);
+          b.type = "button";
+          b.addEventListener("click", onClick);
+          return b;
+        }
+        function safeUrl(u) { return typeof u === "string" && /^https:\/\//i.test(u) ? u : null; }
+        function fmtDate(d) {
+          var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || "");
+          return m ? Number(m[3]) + " " + MONTHS[Number(m[2]) - 1] + " " + m[1] : d || "";
+        }
+        function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+        function setStatus(node, text, isError) {
+          node.textContent = text || "";
+          node.classList.toggle("is-error", !!isError);
+        }
+        function errorText(err) {
+          var c = err && err.code;
+          if (c === "offline") return "Could not load JobNanban. Please check your internet connection and reload the page.";
+          if (c === "network") return "Could not reach JobNanban right now. Please check your internet connection and try again.";
+          return "Something went wrong. Please try again.";
+        }
+        function newId(prefix) { return (prefix || "o") + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8); }
+
+        function handle(res, statusNode) {
+          if (res && res.outcome === "saved" && res.data) {
+            state = res.data;
+            render();
+            return true;
+          }
+          if (res && res.outcome === "refused") setStatus(statusNode, res.refusal || "That could not be done.", true);
+          return false;
+        }
+        function run(action, input, statusNode, btn) {
+          if (!app()) { setStatus(statusNode, errorText({ code: "offline" }), true); return Promise.resolve(false); }
+          if (btn) btn.disabled = true;
+          setStatus(statusNode, "Saving…");
+          return app().run(action, input).then(function (res) {
+            var ok = handle(res, statusNode);
+            if (ok) setStatus(statusNode, "");
+            return ok;
+          }, function (err) {
+            setStatus(statusNode, errorText(err), true);
+            reload();
+            return false;
+          }).then(function (ok) { if (btn) btn.disabled = false; return ok; });
+        }
+        function reload() {
+          if (!app()) return;
+          app().load().then(function (res) { handle(res, jobsStatus); }, function (err) { setStatus(jobsStatus, errorText(err), true); });
+        }
+
+        function contactNode(c) {
+          if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)) { var a = el("a", "link", c); a.href = "mailto:" + c; return a; }
+          var u = safeUrl(c);
+          if (u) { var l = el("a", "link", "LinkedIn"); l.href = u; l.target = "_blank"; l.rel = "noopener"; return l; }
+          return document.createTextNode(c);
+        }
+
+        function requestForm(cfg) {
+          var box = el("div", "x-inline");
+          function field(label, type, max, hint) {
+            var lab = el("label", "x-field");
+            var s = el("span", null, label);
+            if (hint) { s.appendChild(document.createTextNode(" ")); s.appendChild(el("small", null, hint)); }
+            lab.appendChild(s);
+            var inp = el(type === "textarea" ? "textarea" : "input");
+            if (type !== "textarea") inp.type = type;
+            inp.maxLength = max;
+            lab.appendChild(inp);
+            box.appendChild(lab);
+            return inp;
+          }
+          var name = field("Your name", "text", 80);
+          name.autocomplete = "name";
+          var email = field("Email", "email", 120);
+          email.autocomplete = "email";
+          var phone = field("Phone", "tel", 20, "Optional");
+          phone.autocomplete = "tel";
+          var note = field("Short note", "textarea", 300, "Max 300 characters");
+          var resume = field("Resume link", "url", 500, "Google Drive or LinkedIn");
+          resume.placeholder = "https://";
+          var counter = el("small", null, "0/300");
+          note.parentNode.querySelector("span").appendChild(document.createTextNode(" "));
+          note.parentNode.querySelector("span").appendChild(counter);
+          note.addEventListener("input", function () { counter.textContent = note.value.length + "/300"; });
+          var check = el("label", "x-check");
+          var cb = el("input");
+          cb.type = "checkbox";
+          check.appendChild(cb);
+          check.appendChild(el("span", null, cfg.consent));
+          box.appendChild(check);
+          var status = el("p", "x-status");
+          status.setAttribute("aria-live", "polite");
+          var row = el("div", "links");
+          var send = button(cfg.sendLabel, function () {
+            if (!name.value.trim() || !email.value.trim() || !resume.value.trim()) return setStatus(status, "Add your name, email and resume link.", true);
+            if (!/^https:\/\//i.test(resume.value.trim())) return setStatus(status, "The resume link must start with https://", true);
+            if (!cb.checked) return setStatus(status, "Please tick the consent box.", true);
+            cfg.submit({
+              name: name.value.trim(), email: email.value.trim(), phone: phone.value.trim(),
+              note: note.value.trim().slice(0, 300), resume_url: resume.value.trim(), consent: true
+            }, status, send);
+          });
+          row.appendChild(send);
+          row.appendChild(button("Cancel", cfg.cancel));
+          box.appendChild(row);
+          box.appendChild(status);
+          [name, email, phone, resume].forEach(function (i) {
+            i.addEventListener("keydown", function (e) { if (e.key === "Enter") send.click(); });
+          });
+          return box;
+        }
+
+        function confirmRow(o, text, yesText, onYes) {
+          var row = el("div", "x-confirm");
+          row.appendChild(el("span", null, text));
+          var yes = button(yesText, function () { onYes(yes); });
+          row.appendChild(yes);
+          row.appendChild(button("Cancel", function () { confirming = null; render(); }));
+          return row;
+        }
+
+        function offerCard(o) {
+          var card = el("div", "x-offer");
+          card.id = "offer-" + o.id;
+          card.appendChild(el("h3", null, o.role));
+          card.appendChild(el("p", "x-company", o.company + " · " + o.location));
+          var pills = el("p", "x-pills");
+          pills.appendChild(el("span", "pill", o.industry));
+          pills.appendChild(el("span", "pill", o.level));
+          pills.appendChild(el("span", "pill", plural(o.slots, "referral", "referrals") + " offered"));
+          pills.appendChild(el("span", "pill", plural(o.requestCount, "request", "requests")));
+          card.appendChild(pills);
+          var meta = el("p", "x-meta");
+          meta.appendChild(document.createTextNode("Posted " + fmtDate(o.postedOn) + " by " + o.referrerName + " · "));
+          meta.appendChild(contactNode(o.referrerContact));
+          card.appendChild(meta);
+          if (o.requested) {
+            var chipRow = el("p");
+            chipRow.appendChild(el("span", "chip chip--solid", "You requested"));
+            card.appendChild(chipRow);
+          }
+
+          if (openForm === o.id) card.appendChild(requestForm({
+            consent: "I agree my details are shared with this referrer only, and can ask for deletion anytime.",
+            sendLabel: "Send request",
+            cancel: function () { openForm = null; render(); },
+            submit: function (d, status, btn) {
+              d.offer_id = o.id;
+              run("request_referral", d, status, btn).then(function (ok) {
+                if (ok) { openForm = null; render(); setStatus(boardStatus, "Request sent to " + o.referrerName + "."); }
+              });
+            }
+          }));
+
+          var status = el("p", "x-status");
+          status.setAttribute("aria-live", "polite");
+
+          if (confirming && confirming.id === o.id) {
+            if (confirming.kind === "report") {
+              card.appendChild(confirmRow(o, "Report this offer as fake?", "Yes, report", function (b) {
+                run("report_offer", { offer_id: o.id }, status, b).then(function (ok) { if (ok) { confirming = null; render(); } });
+              }));
+            } else if (confirming.kind === "remove") {
+              card.appendChild(confirmRow(o, "Remove this offer and its requests?", "Yes, remove", function (b) {
+                run("remove_offer", { offer_id: o.id }, status, b).then(function (ok) { if (ok) { confirming = null; render(); } });
+              }));
+            } else if (confirming.kind === "withdraw") {
+              card.appendChild(confirmRow(o, "Withdraw and delete your request?", "Yes, withdraw", function (b) {
+                run("withdraw_request", { offer_id: o.id }, status, b).then(function (ok) { if (ok) { confirming = null; render(); } });
+              }));
+            }
+          }
+
+          if (o.requests) {
+            var rq = el("div", "x-requests");
+            rq.appendChild(el("p", null, o.requests.length ? "Requests, visible only to you" : "No requests yet. They will show here, only to you."));
+            if (o.requests.length) {
+              var ul = el("ul");
+              o.requests.forEach(function (r) {
+                var li = el("li");
+                li.appendChild(el("strong", null, r.name));
+                li.appendChild(document.createTextNode(" · "));
+                var m = el("a", "link", r.email); m.href = "mailto:" + r.email; li.appendChild(m);
+                if (r.phone) li.appendChild(document.createTextNode(" · " + r.phone));
+                var ru = safeUrl(r.resumeUrl);
+                if (ru) { li.appendChild(document.createTextNode(" · ")); var a = el("a", "link", "Resume"); a.href = ru; a.target = "_blank"; a.rel = "noopener"; li.appendChild(a); }
+                if (r.note) li.appendChild(el("small", null, r.note));
+                li.appendChild(el("small", null, "Requested " + fmtDate(r.requestedOn)));
+                ul.appendChild(li);
+              });
+              rq.appendChild(ul);
+            }
+            card.appendChild(rq);
+          }
+
+          var links = el("div", "links");
+          var job = safeUrl(o.jobUrl);
+          if (job) { var j = el("a", "btn", "View job"); j.href = job; j.target = "_blank"; j.rel = "noopener"; links.appendChild(j); }
+          if (!o.mine && openForm !== o.id) {
+            if (o.requested) links.appendChild(button("Withdraw request", function () { confirming = { id: o.id, kind: "withdraw" }; render(); }));
+            else links.appendChild(button("Request referral", function () {
+              if (!app()) return setStatus(status, errorText({ code: "offline" }), true);
+              openForm = o.id; confirming = null; render();
+              var first = document.querySelector("#offer-" + CSS.escape(o.id) + " input");
+              if (first) first.focus();
+            }));
+          }
+          if (!o.mine) {
+            if (o.reported) links.appendChild(el("span", "chip", "Reported"));
+            else links.appendChild(button("Report fake", function () { confirming = { id: o.id, kind: "report" }; render(); }));
+          }
+          if (o.canRemove) links.appendChild(button("Remove offer", function () { confirming = { id: o.id, kind: "remove" }; render(); }));
+          card.appendChild(links);
+          card.appendChild(status);
+          return card;
+        }
+
+        function peopleList(title, empty, people, verb) {
+          var rq = el("div", "x-requests");
+          rq.appendChild(el("p", null, people.length ? title : empty));
+          if (people.length) {
+            var ul = el("ul");
+            people.forEach(function (r) {
+              var li = el("li");
+              li.appendChild(el("strong", null, r.name));
+              li.appendChild(document.createTextNode(" · "));
+              var m = el("a", "link", r.email); m.href = "mailto:" + r.email; li.appendChild(m);
+              if (r.phone) li.appendChild(document.createTextNode(" · " + r.phone));
+              var ru = safeUrl(r.resumeUrl);
+              if (ru) { li.appendChild(document.createTextNode(" · ")); var a = el("a", "link", "Resume"); a.href = ru; a.target = "_blank"; a.rel = "noopener"; li.appendChild(a); }
+              if (r.note) li.appendChild(el("small", null, r.note));
+              li.appendChild(el("small", null, verb + " " + fmtDate(r.appliedOn)));
+              ul.appendChild(li);
+            });
+            rq.appendChild(ul);
+          }
+          return rq;
+        }
+
+        // ---------- Language ----------
+        var store = {
+          get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+          set: function (k, val) { try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {} }
+        };
+        var LANG = "en";
+        var T = {
+          ta: {
+            hero_title: "வேலைக்கு உங்கள் நண்பன்", hero_sub: "வேலை தேடுபவர்களுக்கு இலவசம். முதலாளிகளுக்கும் இலவசம். எப்போதும் கட்டணம் இல்லை.",
+            btn_find: "வேலை தேடு", btn_post: "இலவசமாக வேலை பதிவிடு", hero_meta: "எல்லா துறைகளும் · இந்தியா முழுவதும் வேலைகள் · அங்கு பணிபுரிபவர்களின் பரிந்துரைகள்",
+            stat_jobs: "திறந்த வேலைகள்", stat_cities: "நகரங்கள்", stat_employers: "முதலாளிகள்",
+            why_h: "ஏன் JobNanban: இலவசம், நேரடி, சம்பளம் தெளிவு.",
+            why1_h: "இலவசமாக வேலை பதிவிடுங்கள்", why1_p: "பல தளங்கள் முதலாளிகளிடம் கட்டணம் வசூலிக்கின்றன, எ.கா. Apna ₹699 முதல், WorkIndia 30 நாட்களுக்கு ₹2,350. இங்கே ₹0.",
+            why2_h: "வேலைகள் 45 நாட்கள் இருக்கும்", why2_p: "ஒவ்வொரு பதிவும் 45 நாட்கள் இருக்கும், பின் தானாக மறையும்.",
+            why3_h: "ஒவ்வொரு வேலையிலும் சம்பளம்", why3_p: "வேலை வெளியாகும் முன் முதலாளி சம்பள வரம்பைக் கொடுக்க வேண்டும்.",
+            why4_h: "நேரடியாக அழைக்கவும் அல்லது WhatsApp", why4_p: "முதலாளியை நீங்களே தொடர்பு கொள்ளுங்கள். இடைத்தரகர் இல்லை, ஆப் தேவையில்லை.",
+            jobs_h: "உங்கள் அருகில் வேலை தேடுங்கள்.", jobs_sub: "பதவி, நிறுவனம் அல்லது திறமை மூலம் தேடுங்கள். ஒவ்வொரு பதிவும் 45 நாட்கள்; 3 புகார்கள் வந்தால் மறையும்.",
+            search_ph: "பதவி, நிறுவனம் அல்லது திறமை", filters: "வடிகட்டிகள்", f_city: "நகரம்", any: "எதுவும்", f_industry: "துறை", f_exp: "அனுபவம்",
+            f_type: "வேலை வகை", f_salary: "மாத சம்பளம்", f_posted: "பதிவிட்டது", any_time: "எப்போதும்", today: "இன்று", d7: "கடந்த 7 நாட்கள்", d30: "கடந்த 30 நாட்கள்",
+            sort: "வரிசை", sort_new: "புதியவை", sort_sal: "அதிக சம்பளம்", f_verified: "சரிபார்க்கப்பட்ட முதலாளிகள் மட்டும்", clear: "வடிகட்டிகளை அழி",
+            empty_h: "முதல் வேலையை நீங்களே பதிவிடுங்கள்", empty_p: "இன்னும் வேலைகள் இல்லை. பதிவிடுவது எப்போதும் இலவசம்.",
+            nomatch_h: "இந்த வடிகட்டிகளுக்கு வேலைகள் இல்லை", nomatch_p: "வேறு வகை, நகரம் அல்லது சம்பளத்தை முயற்சிக்கவும்.",
+            post_h: "இலவசமாக வேலை பதிவிடுங்கள்.", post_sub: "முதலாளிகள் மற்றும் ஆட்சேர்ப்பாளர்களுக்கு. சம்பளம் கட்டாயம். 45 நாட்கள் இருக்கும்; திருத்த அல்லது மூட ஒரு குறியீடு கிடைக்கும்.",
+            g_job: "வேலை விவரம்", l_company: "நிறுவனத்தின் பெயர்", l_role: "பதவி", l_category: "வகை", l_education: "கல்வி", l_openings: "காலியிடங்கள்",
+            l_smin: "சம்பளம் முதல்", l_smax: "சம்பளம் வரை", l_skills: "திறமைகள்", l_skills_hint: "காற்புள்ளியால் பிரிக்கவும்", l_desc: "வேலை விளக்கம்",
+            l_shift: "வேலை நேரம்", optional: "விருப்பம்", l_lastdate: "விண்ணப்பிக்க கடைசி நாள்", l_urgent: "அவசர ஆட்சேர்ப்பு: Urgent குறி காட்டு",
+            g_where: "இடம் மற்றும் தொடர்பு", l_address: "முழு முகவரி", l_phone: "தொடர்பு எண்", l_email: "மின்னஞ்சல்", l_wa: "இந்த எண் WhatsApp-இல் உள்ளது",
+            l_mode: "எப்படி விண்ணப்பிப்பது", m_contact: "அழைப்பு, WhatsApp அல்லது மின்னஞ்சல்", m_here: "இந்த தளத்திலும் விண்ணப்பம் பெறு", m_link: "எங்கள் careers பக்க இணைப்பும்",
+            l_url: "Careers பக்க இணைப்பு", g_walkin: "நேர்காணல் (Walk-in)", l_wdate: "Walk-in தேதி", l_wtime: "Walk-in நேரம்",
+            btn_preview: "முன்னோட்டம்", btn_cancel_edit: "திருத்தத்தை ரத்து செய்", preview_note: "தேடுபவர்கள் உங்கள் வேலையை இப்படித்தான் பார்ப்பார்கள். சரிபார்த்து வெளியிடுங்கள்.",
+            btn_publish: "வெளியிடு", btn_back: "தொடர்ந்து திருத்து", key_head: "உங்கள் வேலை வெளியானது. இந்த குறியீட்டை சேமியுங்கள்.",
+            key_note: "பின்னர் திருத்த அல்லது மூட இது தேவை. மீண்டும் காட்ட முடியாது.", btn_copy_key: "குறியீட்டை நகலெடு",
+            manage_h: "நீங்கள் பதிவிட்ட வேலையை திருத்து அல்லது மூடு", manage_p: "பதிவிட்ட பின் கிடைத்த குறியீட்டை உள்ளிடுங்கள். ஆள் கிடைத்ததும் வேலையை மூடுங்கள்.",
+            l_key: "குறியீடு", btn_edit: "திருத்து", btn_close: "வேலையை மூடு", yes_close: "ஆம், மூடு", cancel: "ரத்து",
+            saved_h: "நீங்கள் சேமித்த வேலைகள்.", saved_sub: "எந்த வேலையிலும் சேமி அழுத்துங்கள். இந்த சாதனத்தில் மட்டும் சேமிக்கப்படும்.", saved_empty: "இன்னும் சேமித்த வேலைகள் இல்லை.",
+            alert_h: "புதிய வேலைகள் பற்றி அறிய பதிவு செய்யுங்கள்.", alert_sub: "உங்கள் நகரம் மற்றும் விரும்பும் வேலை வகையுடன் பதிவு செய்யுங்கள். உங்கள் விவரங்கள் ரகசியமாக இருக்கும்; எப்போது வேண்டுமானாலும் நீக்கலாம்.",
+            l_name: "உங்கள் பெயர்", l_contact: "தொலைபேசி அல்லது மின்னஞ்சல்", a_consent: "வேலைகள் பற்றி JobNanban என்னைத் தொடர்பு கொள்ளலாம்; எப்போது வேண்டுமானாலும் நீக்கக் கேட்கலாம்.",
+            btn_alert: "பதிவு செய்", my_alerts: "உங்கள் பதிவுகள்", ref_h: "அங்கு பணிபுரிபவர்களின் பரிந்துரைகள்.", refpost_h: "பரிந்துரை வாய்ப்பை பதிவிடுங்கள்.",
+            how_h: "இரண்டு வழிகள்: வேலை தேடுதல் அல்லது ஆட்சேர்ப்பு.", how_seek: "வேலை தேடுபவர்களுக்கு", how_emp: "முதலாளிகளுக்கு",
+            safety_h: "பாதுகாப்பாக இருங்கள்: போலி வேலையின் 5 எச்சரிக்கைகள்.", safety_sub: "இவற்றில் ஏதேனும் கண்டால், நிறுத்தி புகார் செய்யுங்கள்.",
+            rf1_h: "கட்டணம் அல்லது டெபாசிட் கேட்பது", rf1_p: "பதிவு, பயிற்சி, சீருடை அல்லது பாதுகாப்புக் கட்டணம். உண்மையான முதலாளிகள் கேட்க மாட்டார்கள்.",
+            rf2_h: "OTP அல்லது வங்கி விவரம் கேட்பது", rf2_p: "OTP, UPI PIN, கார்டு எண் அல்லது வங்கி கடவுச்சொல்லை ஒருபோதும் பகிர வேண்டாம்.",
+            rf3_h: "நம்ப முடியாத சம்பளம்", rf3_p: "வீட்டிலிருந்து பகுதி நேர வேலைக்கு மாதம் ₹50,000 என்பது எச்சரிக்கை.",
+            rf4_h: "நிறுவன முகவரி இல்லை", rf4_p: "அலுவலகம் எங்கே என்று கேளுங்கள். உண்மையான முதலாளி சொல்வார்; வரைபடத்தில் சரிபாருங்கள்.",
+            rf5_h: "சாட்டில் மட்டும் நேர்காணல்", rf5_p: "அழைப்பு இல்லை, வீடியோ இல்லை, அலுவலகம் இல்லை: Telegram அல்லது WhatsApp சாட் மட்டும். கவனம்.",
+            report_h: "எப்படி புகார் செய்வது", report_p: "வேலை அட்டையில் புகார் அழுத்துங்கள். 3 புகார்கள் வந்தால் நாங்கள் சரிபார்க்கும் வரை வேலை மறையும். அவசரத்திற்கு bhavanihere369@gmail.com. பணம் இழந்தால் சைபர் குற்ற உதவி எண் 1930 அல்லது cybercrime.gov.in.",
+            promise_h: "எங்கள் பாதுகாப்பு உறுதி", faq_h: "அடிக்கடி கேட்கப்படும் கேள்விகள்.",
+            call: "அழை", email: "மின்னஞ்சல்", save: "சேமி", saved: "சேமித்தது", share: "பகிர்", report: "புகார்", details: "விவரங்கள்", hide_details: "விவரங்களை மறை",
+            urgent: "அவசரம்", verified: "சரிபார்க்கப்பட்ட முதலாளி", posted_today: "இன்று பதிவிட்டது", day_ago: "1 நாள் முன்", days_ago: "{n} நாட்களுக்கு முன்",
+            copy_link: "இணைப்பை நகலெடு", wa_share: "WhatsApp-இல் பகிர்", link_copied: "இணைப்பு நகலெடுக்கப்பட்டது.", jobs_n: "{n} வேலைகள்", jobs_of: "{n} / {t} வேலைகள்",
+            remove: "நீக்கு", view: "வேலையைப் பார்", closed_note: "இனி பட்டியலில் இல்லை", edit: "திருத்து", all: "அனைத்தும்",
+            cat_Sales: "விற்பனை", cat_Driver: "ஓட்டுநர்", cat_Delivery: "டெலிவரி", cat_Manufacturing: "உற்பத்தி", cat_Accounts: "கணக்கு", cat_Healthcare: "மருத்துவம்",
+            cat_Teaching: "ஆசிரியர்", cat_Retail: "சில்லறை", "cat_Walk-ins": "அரசு பாணி Walk-in"
+          },
+          hi: {
+            hero_title: "नौकरी के लिए आपका दोस्त", hero_sub: "नौकरी ढूँढने वालों के लिए मुफ़्त। नियोक्ताओं के लिए मुफ़्त। कभी कोई फ़ीस नहीं।",
+            btn_find: "नौकरी खोजें", btn_post: "मुफ़्त में नौकरी पोस्ट करें", hero_meta: "हर उद्योग · पूरे भारत में नौकरियाँ · वहाँ काम करने वालों से रेफ़रल",
+            stat_jobs: "खुली नौकरियाँ", stat_cities: "शहर", stat_employers: "नियोक्ता",
+            why_h: "JobNanban क्यों: मुफ़्त, सीधा, और वेतन साफ़।",
+            why1_h: "नौकरी मुफ़्त पोस्ट करें", why1_p: "कई पोर्टल नियोक्ताओं से शुल्क लेते हैं, जैसे Apna ₹699 से, WorkIndia 30 दिन के ₹2,350। यहाँ ₹0।",
+            why2_h: "नौकरी 45 दिन लाइव रहती है", why2_p: "हर लिस्टिंग 45 दिन रहती है, फिर अपने-आप छिप जाती है।",
+            why3_h: "हर नौकरी पर वेतन", why3_p: "नौकरी लाइव होने से पहले नियोक्ता को वेतन सीमा देनी होती है।",
+            why4_h: "सीधे कॉल या WhatsApp करें", why4_p: "नियोक्ता से खुद बात करें। कोई बिचौलिया नहीं, कोई ऐप नहीं।",
+            jobs_h: "अपने पास नौकरी खोजें।", jobs_sub: "पद, कंपनी या स्किल से खोजें। हर लिस्टिंग 45 दिन रहती है; 3 रिपोर्ट पर छिप जाती है।",
+            search_ph: "पद, कंपनी या स्किल", filters: "फ़िल्टर", f_city: "शहर", any: "कोई भी", f_industry: "उद्योग", f_exp: "अनुभव", f_type: "नौकरी का प्रकार",
+            f_salary: "मासिक वेतन", f_posted: "पोस्ट किया", any_time: "कभी भी", today: "आज", d7: "पिछले 7 दिन", d30: "पिछले 30 दिन",
+            sort: "क्रम", sort_new: "नई पहले", sort_sal: "ज़्यादा वेतन", f_verified: "केवल सत्यापित नियोक्ता", clear: "फ़िल्टर हटाएँ",
+            empty_h: "पहली नौकरी आप पोस्ट करें", empty_p: "अभी कोई नौकरी नहीं। पोस्ट करना हमेशा मुफ़्त है।",
+            nomatch_h: "इन फ़िल्टर से कोई नौकरी नहीं मिली", nomatch_p: "दूसरी श्रेणी, शहर या वेतन आज़माएँ।",
+            post_h: "मुफ़्त में नौकरी पोस्ट करें।", post_sub: "नियोक्ताओं और रिक्रूटर्स के लिए। वेतन ज़रूरी है। नौकरी 45 दिन लाइव रहती है; बदलने या बंद करने के लिए एक कोड मिलेगा।",
+            g_job: "नौकरी", l_company: "कंपनी का नाम", l_role: "पद", l_category: "श्रेणी", l_education: "शिक्षा", l_openings: "पद संख्या",
+            l_smin: "वेतन से", l_smax: "वेतन तक", l_skills: "स्किल", l_skills_hint: "कॉमा से अलग करें", l_desc: "नौकरी का विवरण",
+            l_shift: "शिफ़्ट का समय", optional: "वैकल्पिक", l_lastdate: "आवेदन की आख़िरी तारीख़", l_urgent: "तुरंत भर्ती: Urgent टैग दिखाएँ",
+            g_where: "जगह और संपर्क", l_address: "पूरा पता", l_phone: "संपर्क फ़ोन", l_email: "संपर्क ईमेल", l_wa: "यह नंबर WhatsApp पर है",
+            l_mode: "आवेदन कैसे करें", m_contact: "कॉल, WhatsApp या ईमेल", m_here: "इस साइट पर भी आवेदन लें", m_link: "हमारे करियर पेज का लिंक भी",
+            l_url: "करियर पेज लिंक", g_walkin: "वॉक-इन इंटरव्यू", l_wdate: "वॉक-इन तारीख़", l_wtime: "वॉक-इन समय",
+            btn_preview: "पूर्वावलोकन", btn_cancel_edit: "बदलाव रद्द करें", preview_note: "नौकरी ढूँढने वाले आपकी नौकरी ऐसे देखेंगे। जाँचें, फिर प्रकाशित करें।",
+            btn_publish: "प्रकाशित करें", btn_back: "बदलाव जारी रखें", key_head: "आपकी नौकरी लाइव है। यह कोड सहेजें।",
+            key_note: "बाद में बदलने या बंद करने के लिए यह चाहिए। इसे दोबारा नहीं दिखाया जा सकता।", btn_copy_key: "कोड कॉपी करें",
+            manage_h: "अपनी पोस्ट की गई नौकरी बदलें या बंद करें", manage_p: "पोस्ट करने के बाद मिला कोड डालें। भर्ती होने पर नौकरी बंद करें।",
+            l_key: "कोड", btn_edit: "बदलें", btn_close: "नौकरी बंद करें", yes_close: "हाँ, बंद करें", cancel: "रद्द करें",
+            saved_h: "आपकी सहेजी नौकरियाँ।", saved_sub: "किसी भी नौकरी पर सहेजें दबाएँ। केवल इसी डिवाइस पर सहेजी जाती है।", saved_empty: "अभी कोई सहेजी नौकरी नहीं।",
+            alert_h: "नई नौकरियों की सूचना के लिए साइन अप करें।", alert_sub: "अपने शहर और काम के प्रकार के साथ साइन अप करें। आपकी जानकारी निजी रहती है, और आप इसे कभी भी हटा सकते हैं।",
+            l_name: "आपका नाम", l_contact: "फ़ोन या ईमेल", a_consent: "JobNanban मुझसे नौकरियों के बारे में संपर्क कर सकता है; मैं कभी भी हटाने को कह सकता/सकती हूँ।",
+            btn_alert: "साइन अप करें", my_alerts: "आपके साइन-अप", ref_h: "वहाँ काम करने वालों से रेफ़रल।", refpost_h: "रेफ़रल ऑफ़र पोस्ट करें।",
+            how_h: "दो रास्ते: नौकरी खोजना या भर्ती करना।", how_seek: "नौकरी ढूँढने वालों के लिए", how_emp: "नियोक्ताओं के लिए",
+            safety_h: "सुरक्षित रहें: नकली नौकरी के 5 संकेत।", safety_sub: "इनमें से कुछ भी दिखे तो रुकें और रिपोर्ट करें।",
+            rf1_h: "फ़ीस या डिपॉज़िट माँगना", rf1_p: "रजिस्ट्रेशन, ट्रेनिंग, यूनिफ़ॉर्म या सिक्योरिटी शुल्क। असली नियोक्ता कभी नहीं माँगते।",
+            rf2_h: "OTP या बैंक विवरण माँगना", rf2_p: "OTP, UPI PIN, कार्ड नंबर या नेट-बैंकिंग पासवर्ड कभी न बताएँ।",
+            rf3_h: "बहुत ज़्यादा वेतन का वादा", rf3_p: "घर से पार्ट-टाइम फ़्रेशर नौकरी के लिए ₹50,000 महीना एक चेतावनी है।",
+            rf4_h: "कंपनी का पता नहीं", rf4_p: "ऑफ़िस कहाँ है, पूछें। असली नियोक्ता बता सकता है, और आप नक्शे पर जाँच सकते हैं।",
+            rf5_h: "इंटरव्यू सिर्फ़ चैट पर", rf5_p: "न कॉल, न वीडियो, न ऑफ़िस: सिर्फ़ Telegram या WhatsApp चैट। सावधान रहें।",
+            report_h: "रिपोर्ट कैसे करें", report_p: "नौकरी कार्ड पर रिपोर्ट दबाएँ। 3 रिपोर्ट पर नौकरी हमारी जाँच तक छिप जाती है। ज़रूरी हो तो bhavanihere369@gmail.com पर ईमेल करें। पैसे गए हों तो साइबर क्राइम हेल्पलाइन 1930 या cybercrime.gov.in।",
+            promise_h: "हमारा सुरक्षा वादा", faq_h: "अक्सर पूछे जाने वाले सवाल।",
+            call: "कॉल", email: "ईमेल", save: "सहेजें", saved: "सहेजा", share: "शेयर", report: "रिपोर्ट", details: "विवरण", hide_details: "विवरण छिपाएँ",
+            urgent: "तुरंत", verified: "सत्यापित नियोक्ता", posted_today: "आज पोस्ट किया", day_ago: "1 दिन पहले", days_ago: "{n} दिन पहले",
+            copy_link: "लिंक कॉपी करें", wa_share: "WhatsApp पर शेयर करें", link_copied: "लिंक कॉपी हो गया।", jobs_n: "{n} नौकरियाँ", jobs_of: "{t} में से {n} नौकरियाँ",
+            remove: "हटाएँ", view: "नौकरी देखें", closed_note: "अब लिस्ट में नहीं", edit: "बदलें", all: "सभी",
+            cat_Sales: "सेल्स", cat_Driver: "ड्राइवर", cat_Delivery: "डिलीवरी", cat_Manufacturing: "मैन्युफ़ैक्चरिंग", cat_Accounts: "अकाउंट्स", cat_Healthcare: "हेल्थकेयर",
+            cat_Teaching: "टीचिंग", cat_Retail: "रिटेल", "cat_Walk-ins": "सरकारी तरह के वॉक-इन"
+          }
+        };
+        function t(k, en) { var d = T[LANG]; return (d && d[k]) || en; }
+        function tf(k, en, vars) {
+          var s = t(k, en);
+          Object.keys(vars).forEach(function (key) { s = s.split("{" + key + "}").join(String(vars[key])); });
+          return s;
+        }
+        function applyLang(l) {
+          LANG = T[l] ? l : "en";
+          document.documentElement.lang = LANG;
+          document.querySelectorAll("[data-t]").forEach(function (n) {
+            if (n.dataset.en == null) n.dataset.en = n.textContent;
+            n.textContent = t(n.dataset.t, n.dataset.en);
+          });
+          document.querySelectorAll("[data-tp]").forEach(function (n) {
+            if (n.dataset.enp == null) n.dataset.enp = n.placeholder;
+            n.placeholder = t(n.dataset.tp, n.dataset.enp);
+          });
+          document.querySelectorAll(".x-lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)); });
+          store.set("jn-lang", LANG);
+          buildCats();
+          render();
+          renderSaved();
+        }
+
+        // ---------- Job helpers ----------
+        var openDetail = null, openShare = null, loaded = false;
+        var saved = store.get("jn-saved", {});
+        if (!saved || typeof saved !== "object") saved = {};
+        function inr(n) { return Number(n).toLocaleString("en-IN"); }
+        function salaryText(j) {
+          if (j.salaryMin != null && j.salaryMax != null)
+            return "₹" + inr(j.salaryMin) + (j.salaryMax !== j.salaryMin ? "–" + inr(j.salaryMax) : "") + " / month";
+          return j.salary || "";
+        }
+        function salaryRange(j) {
+          if (j.salaryMin != null && j.salaryMax != null) return [j.salaryMin, j.salaryMax];
+          var m = (j.salary || "").replace(/,/g, "").match(/\d+(\.\d+)?/g);
+          if (!m) return null;
+          var nums = m.map(Number);
+          if (/lpa|lakh/i.test(j.salary)) nums = nums.map(function (x) { return Math.round((x * 100000) / 12); });
+          return [nums[0], nums[nums.length - 1]];
+        }
+        function daysAgo(d) {
+          var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || "");
+          if (!m) return null;
+          var now = new Date();
+          var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+          return Math.max(0, Math.round((today - Date.UTC(+m[1], +m[2] - 1, +m[3])) / 86400000));
+        }
+        function postedText(j) {
+          var n = daysAgo(j.postedOn);
+          if (n == null) return "";
+          if (n === 0) return t("posted_today", "Posted today");
+          if (n === 1) return t("day_ago", "1 day ago");
+          return tf("days_ago", "{n} days ago", { n: n });
+        }
+        function waNumber(p) {
+          var d = (p || "").replace(/\D/g, "");
+          if (d.length === 11 && d[0] === "0") d = d.slice(1);
+          if (d.length === 10) d = "91" + d;
+          return d.length >= 11 && d.length <= 13 ? d : null;
+        }
+        function jobLink(j) { return location.href.split("#")[0] + "#job-" + j.id; }
+        function linkBtn(text, href, blank) {
+          var a = el("a", "btn", text);
+          a.href = href;
+          if (blank) { a.target = "_blank"; a.rel = "noopener"; }
+          return a;
+        }
+        function copyText(text, statusNode, okMsg) {
+          function fallback() {
+            var ta = el("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+            setStatus(statusNode, ok ? okMsg : "Copy this: " + text, !ok);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { setStatus(statusNode, okMsg); }, fallback);
+          } else fallback();
+        }
+        function toggleSave(j) {
+          if (saved[j.id]) delete saved[j.id];
+          else saved[j.id] = { role: j.role, company: j.company, location: j.location, salary: salaryText(j), savedOn: Date.now() };
+          store.set("jn-saved", saved);
+          render();
+          renderSaved();
+        }
+        function detailList(j) {
+          var dl = el("dl", "x-dl");
+          function row(k, v) { if (!v) return; dl.appendChild(el("dt", null, k)); dl.appendChild(el("dd", null, String(v))); }
+          row("Description", j.description);
+          row("Skills", j.skills);
+          row("Education", j.education);
+          row("Shift", j.shift);
+          row("Address", j.address);
+          row("Openings", j.openings);
+          row("Last date to apply", j.lastDate ? fmtDate(j.lastDate) : "");
+          if (j.walkinDate || j.walkinTime) row("Walk-in", [j.walkinDate ? fmtDate(j.walkinDate) : "", j.walkinTime].filter(Boolean).join(", "));
+          row("Industry", j.industry);
+          row("Contact", [j.phone, j.email].filter(Boolean).join(" · "));
+          row("Listed until", j.openUntil ? fmtDate(j.openUntil) : "");
+          return dl;
+        }
+
+        function jobCard(j, preview) {
+          var card = el("div", "x-offer x-job");
+          if (!preview) card.id = "job-" + j.id;
+          card.appendChild(el("h3", null, j.role));
+          card.appendChild(el("p", "x-company", j.company + " · " + j.location));
+          var flags = el("p", "x-flags");
+          if (j.urgent) flags.appendChild(el("span", "chip chip--solid", t("urgent", "Urgent")));
+          if (j.verified) flags.appendChild(el("span", "dot", t("verified", "Verified employer")));
+          if (flags.childNodes.length) card.appendChild(flags);
+          var sal = salaryText(j);
+          if (sal) card.appendChild(el("p", "x-salary", sal));
+          var pills = el("p", "x-pills");
+          [j.level, j.jobType, j.category && j.category !== "Other" ? j.category : j.industry].forEach(function (p) { if (p) pills.appendChild(el("span", "pill", p)); });
+          if (j.openings > 1) pills.appendChild(el("span", "pill", j.openings + " openings"));
+          if (j.applyMode === "here" && !preview) pills.appendChild(el("span", "pill", plural(j.applicationCount || 0, "applicant", "applicants")));
+          card.appendChild(pills);
+          if (j.walkinDate) card.appendChild(el("p", "x-meta", "Walk-in " + fmtDate(j.walkinDate) + (j.walkinTime ? ", " + j.walkinTime : "")));
+          card.appendChild(el("p", "x-meta", preview ? t("posted_today", "Posted today") : postedText(j)));
+          if (preview || openDetail === j.id) card.appendChild(detailList(j));
+
+          // Contact row
+          var contact = el("div", "links");
+          if (j.phone) contact.appendChild(linkBtn(t("call", "Call"), "tel:" + j.phone.replace(/[^\d+]/g, "")));
+          var wa = j.whatsapp ? waNumber(j.phone) : null;
+          if (wa) contact.appendChild(linkBtn("WhatsApp", "https://wa.me/" + wa + "?text=" + encodeURIComponent("Hi, I saw your job on JobNanban: " + j.role), true));
+          if (j.email) contact.appendChild(linkBtn(t("email", "Email"), "mailto:" + j.email + "?subject=" + encodeURIComponent(j.role + " (JobNanban)")));
+          var url = j.applyMode === "link" ? safeUrl(j.applyUrl) : null;
+          if (url) contact.appendChild(linkBtn("Apply on careers page", url, true));
+          if (preview) { if (contact.childNodes.length) card.appendChild(contact); return card; }
+          if (j.applied) {
+            var chipRow = el("p");
+            chipRow.appendChild(el("span", "chip chip--solid", "You applied"));
+            card.appendChild(chipRow);
+          }
+
+          if (openApply === j.id) card.appendChild(requestForm({
+            consent: "I agree my details are shared with this employer and the site owner only, and can ask for deletion anytime.",
+            sendLabel: "Send application",
+            cancel: function () { openApply = null; render(); },
+            submit: function (d, status, btn) {
+              d.job_id = j.id;
+              run("apply_job", d, status, btn).then(function (ok) {
+                if (ok) { openApply = null; render(); setStatus(jobsStatus, "Application sent to " + j.company + "."); }
+              });
+            }
+          }));
+
+          var status = el("p", "x-status");
+          status.setAttribute("aria-live", "polite");
+
+          if (confirming && confirming.id === j.id) {
+            var done = function (ok) { if (ok) { confirming = null; render(); } };
+            if (confirming.kind === "report") {
+              card.appendChild(confirmRow(j, "Report this job as fake?", "Yes, report", function (b) {
+                run("report_job", { job_id: j.id }, status, b).then(done);
+              }));
+            } else if (confirming.kind === "remove") {
+              card.appendChild(confirmRow(j, "Remove this job and its applications?", "Yes, remove", function (b) {
+                run("remove_job", { job_id: j.id }, status, b).then(done);
+              }));
+            } else if (confirming.kind === "withdraw") {
+              card.appendChild(confirmRow(j, "Withdraw and delete your application?", "Yes, withdraw", function (b) {
+                run("withdraw_application", { job_id: j.id }, status, b).then(done);
+              }));
+            }
+          }
+
+          if (j.applications) {
+            card.appendChild(peopleList("Applications, visible only to the poster and site owner",
+              "No applications yet. They will show here, only to the poster and site owner.", j.applications, "Applied"));
+          }
+
+          if (j.applyMode === "here" && !j.mine && openApply !== j.id) {
+            if (j.applied) contact.appendChild(button("Withdraw application", function () { confirming = { id: j.id, kind: "withdraw" }; render(); }));
+            else contact.appendChild(button("Apply here", function () {
+              if (!app()) return setStatus(status, errorText({ code: "offline" }), true);
+              openApply = j.id; confirming = null; render();
+              var first = document.querySelector("#job-" + CSS.escape(j.id) + " input");
+              if (first) first.focus();
+            }));
+          }
+          if (contact.childNodes.length) card.appendChild(contact);
+
+          if (openShare === j.id) {
+            var share = el("div", "links");
+            share.appendChild(button(t("copy_link", "Copy link"), function () { copyText(jobLink(j), status, t("link_copied", "Link copied.")); }));
+            share.appendChild(linkBtn(t("wa_share", "Share on WhatsApp"),
+              "https://wa.me/?text=" + encodeURIComponent(j.role + " at " + j.company + ", " + j.location + " (" + salaryText(j) + "). Free on JobNanban: " + jobLink(j)), true));
+            card.appendChild(share);
+          }
+
+          var links = el("div", "links");
+          links.appendChild(button(openDetail === j.id ? t("hide_details", "Hide details") : t("details", "Details"), function () {
+            openDetail = openDetail === j.id ? null : j.id; render();
+          }));
+          var sb = button(saved[j.id] ? "✓ " + t("saved", "Saved") : t("save", "Save"), function () { toggleSave(j); });
+          sb.setAttribute("aria-pressed", String(!!saved[j.id]));
+          links.appendChild(sb);
+          links.appendChild(button(t("share", "Share"), function () { openShare = openShare === j.id ? null : j.id; render(); }));
+          if (!j.mine) {
+            if (j.reported) links.appendChild(el("span", "chip", "Reported"));
+            else links.appendChild(button(t("report", "Report"), function () { confirming = { id: j.id, kind: "report" }; render(); }));
+          }
+          if (state.isOwner) {
+            var vb = button(j.verified ? "Remove Verified badge" : "Mark verified employer", function () {
+              run("set_verified", { job_id: j.id, verified: !j.verified }, status, vb);
+            });
+            links.appendChild(vb);
+          }
+          if (j.canRemove) {
+            links.appendChild(button(t("edit", "Edit"), function () { startEdit(j, ""); }));
+            links.appendChild(button("Remove job", function () { confirming = { id: j.id, kind: "remove" }; render(); }));
+          }
+          card.appendChild(links);
+          card.appendChild(status);
+          return card;
+        }
+
+        var fq = document.getElementById("f-q"), fi = document.getElementById("f-industry"),
+          fl = document.getElementById("f-level"), floc = document.getElementById("f-location");
+        var jq = document.getElementById("jf-q"), ji = document.getElementById("jf-industry"), jt = document.getElementById("jf-type"),
+          jl = document.getElementById("jf-level"), jloc = document.getElementById("jf-location"),
+          jsal = document.getElementById("jf-salary"), jpost = document.getElementById("jf-posted"),
+          jsort = document.getElementById("jf-sort"), jver = document.getElementById("jf-verified");
+        var jobsBoard = document.getElementById("jobs-board");
+        var jcat = "";
+        var CATS = ["IT", "Sales", "Driver", "Delivery", "Manufacturing", "Accounts", "Healthcare", "Teaching", "Retail", "BPO", "Walk-ins"];
+        var CAT_EN = { "Walk-ins": "Govt-style walk-ins" };
+        // Older jobs have no category; match them by industry or job type.
+        var CAT_INDUSTRY = { IT: "IT/Software", Sales: "Sales/Marketing", Manufacturing: "Manufacturing", Healthcare: "Healthcare", Teaching: "Education", Retail: "Retail", Delivery: "Logistics", Accounts: "Banking/Finance" };
+        var LEVEL_ALIAS = { "3-5 yrs": ["3-5 yrs", "3-6 yrs"], "5+ yrs": ["5+ yrs", "6+ yrs"] };
+        function matchCat(j, c) {
+          if (j.category) return j.category === c || (c === "Walk-ins" && j.jobType === "Walk-in");
+          if (c === "Walk-ins") return j.jobType === "Walk-in";
+          return CAT_INDUSTRY[c] === j.industry;
+        }
+        function buildCats() {
+          var box = document.getElementById("jf-cats");
+          box.innerHTML = "";
+          [""].concat(CATS).forEach(function (c) {
+            var b = el("button", "x-cat", c ? t("cat_" + c, CAT_EN[c] || c) : t("all", "All"));
+            b.type = "button";
+            b.setAttribute("aria-pressed", String(jcat === c));
+            b.addEventListener("click", function () {
+              jcat = jcat === c && c ? "" : c;
+              box.querySelectorAll(".x-cat").forEach(function (n, i) { n.setAttribute("aria-pressed", String(([""].concat(CATS))[i] === jcat)); });
+              renderJobs();
+            });
+            box.appendChild(b);
+          });
+        }
+        function filtersActive() {
+          return !!(jq.value.trim() || ji.value || jt.value || jl.value || jloc.value || jsal.value || jpost.value || jver.checked || jcat || jsort.value !== "new");
+        }
+        function renderStats(jobs) {
+          var cities = {}, emps = {};
+          jobs.forEach(function (j) { cities[j.location.trim().toLowerCase()] = 1; emps[j.company.trim().toLowerCase()] = 1; });
+          var have = loaded || jobs.length;
+          document.getElementById("stat-jobs").textContent = have ? jobs.length : "–";
+          document.getElementById("stat-cities").textContent = have ? Object.keys(cities).length : "–";
+          document.getElementById("stat-employers").textContent = have ? Object.keys(emps).length : "–";
+        }
+
+        function fillLocations(floc, items) {
+          var current = floc.value;
+          var seen = {};
+          items.forEach(function (o) { var k = o.location.trim(); if (k) seen[k.toLowerCase()] = seen[k.toLowerCase()] || k; });
+          var names = Object.keys(seen).map(function (k) { return seen[k]; }).sort();
+          while (floc.options.length > 1) floc.remove(1);
+          names.forEach(function (n) { var op = el("option", null, n); op.value = n; floc.appendChild(op); });
+          floc.value = names.indexOf(current) >= 0 ? current : "";
+        }
+
+        function renderJobs() {
+          var jobs = state.jobs || [];
+          fillLocations(jloc, jobs);
+          renderStats(jobs);
+          var q = jq.value.trim().toLowerCase();
+          var sr = jsal.value ? jsal.value.split("-").map(function (x) { return x === "" ? Infinity : Number(x); }) : null;
+          var maxDays = jpost.value === "" ? null : Number(jpost.value);
+          var list = jobs.filter(function (j) {
+            if (jcat && !matchCat(j, jcat)) return false;
+            if (ji.value && j.industry !== ji.value) return false;
+            if (jt.value && j.jobType !== jt.value) return false;
+            if (jl.value && (LEVEL_ALIAS[jl.value] || [jl.value]).indexOf(j.level) < 0) return false;
+            if (jloc.value && j.location.trim().toLowerCase() !== jloc.value.toLowerCase()) return false;
+            if (jver.checked && !j.verified) return false;
+            if (sr) { var r = salaryRange(j); if (!r || r[1] < sr[0] || r[0] > sr[1]) return false; }
+            if (maxDays != null) { var d = daysAgo(j.postedOn); if (d == null || d > maxDays) return false; }
+            if (q && [j.company, j.role, j.skills || "", j.category || "", j.industry].join(" ").toLowerCase().indexOf(q) < 0) return false;
+            return true;
+          });
+          if (jsort.value === "salary") {
+            list = list.slice().sort(function (a, b) {
+              var ra = salaryRange(a), rb = salaryRange(b);
+              return (rb ? rb[1] : -1) - (ra ? ra[1] : -1);
+            });
+          }
+          jobsBoard.innerHTML = "";
+          list.forEach(function (j) { var wrap = el("div"); wrap.appendChild(jobCard(j)); jobsBoard.appendChild(wrap); });
+          var total = jobs.length;
+          document.getElementById("jobs-empty").hidden = total !== 0 || !loaded;
+          document.getElementById("jobs-nomatch").hidden = !(total > 0 && list.length === 0);
+          document.getElementById("jobs-count").textContent = total
+            ? (list.length === total ? tf("jobs_n", "{n} jobs", { n: total }) : tf("jobs_of", "{n} of {t} jobs", { n: list.length, t: total }))
+            : "";
+          document.getElementById("jf-clear").hidden = !filtersActive();
+        }
+
+        function render() {
+          renderJobs();
+          renderSaved();
+          renderMyAlerts();
+          renderOwner();
+          fillLocations(floc, state.offers || []);
+          var q = fq.value.trim().toLowerCase();
+          var list = state.offers.filter(function (o) {
+            if (fi.value && o.industry !== fi.value) return false;
+            if (fl.value && o.level !== fl.value) return false;
+            if (floc.value && o.location.toLowerCase() !== floc.value.toLowerCase()) return false;
+            if (q && (o.company + " " + o.role).toLowerCase().indexOf(q) < 0) return false;
+            return true;
+          });
+          board.innerHTML = "";
+          list.forEach(function (o) { var wrap = el("div"); wrap.appendChild(offerCard(o)); board.appendChild(wrap); });
+          var total = state.offers.length;
+          document.getElementById("board-empty").hidden = total !== 0 || !loaded;
+          document.getElementById("board-nomatch").hidden = !(total > 0 && list.length === 0);
+          document.getElementById("board-count").textContent = total
+            ? (list.length === total ? plural(total, "offer", "offers") : list.length + " of " + plural(total, "offer", "offers"))
+            : "";
+        }
+
+        [fq, fi, fl, floc].forEach(function (n) { n.addEventListener("input", render); n.addEventListener("change", render); });
+        [jq, ji, jt, jl, jloc, jsal, jpost, jsort, jver].forEach(function (n) { n.addEventListener("input", renderJobs); n.addEventListener("change", renderJobs); });
+        var jPanel = document.getElementById("jf-panel"), jToggle = document.getElementById("jf-toggle");
+        jToggle.addEventListener("click", function () {
+          var open = jPanel.classList.toggle("is-collapsed") === false;
+          jToggle.setAttribute("aria-expanded", String(open));
+        });
+        document.getElementById("jf-clear").addEventListener("click", function () {
+          jq.value = ""; [ji, jt, jl, jloc, jsal, jpost].forEach(function (s) { s.value = ""; });
+          jsort.value = "new"; jver.checked = false; jcat = "";
+          buildCats(); renderJobs();
+          setStatus(jobsStatus, "Filters cleared.");
+        });
+        jq.addEventListener("keydown", function (e) { if (e.key === "Enter") { jq.blur(); jobsBoard.scrollIntoView({ behavior: "smooth", block: "start" }); } });
+        document.querySelectorAll(".x-lang button").forEach(function (b) { b.addEventListener("click", function () { applyLang(b.dataset.lang); }); });
+
+        // ---------- Saved jobs ----------
+        function renderSaved() {
+          var list = document.getElementById("saved-list");
+          list.innerHTML = "";
+          var ids = Object.keys(saved).sort(function (a, b) { return (saved[b].savedOn || 0) - (saved[a].savedOn || 0); });
+          document.getElementById("saved-empty").hidden = ids.length > 0;
+          list.hidden = !ids.length;
+          var live = {};
+          (state.jobs || []).forEach(function (j) { live[j.id] = j; });
+          ids.forEach(function (id) {
+            var s = saved[id];
+            var li = el("li");
+            var item = el("span", "checklist__item", s.role);
+            item.appendChild(el("small", null, [s.company, s.location, s.salary].filter(Boolean).join(" · ")));
+            li.appendChild(item);
+            var note = el("span", "checklist__note");
+            if (live[id]) {
+              var a = el("a", "link", t("view", "View job"));
+              a.href = "#job-" + id;
+              a.addEventListener("click", function () { openDetail = id; renderJobs(); });
+              note.appendChild(a);
+            } else if (loaded) {
+              li.className = "is-done";
+              note.textContent = t("closed_note", "No longer listed");
+            }
+            li.appendChild(note);
+            li.appendChild(button(t("remove", "Remove"), function () { delete saved[id]; store.set("jn-saved", saved); render(); renderSaved(); }));
+            list.appendChild(li);
+          });
+        }
+
+        // Post an offer
+        var postId = newId();
+        var submit = document.getElementById("p-submit");
+        function v(id) { return document.getElementById(id).value.trim(); }
+        submit.addEventListener("click", function () {
+          var input = {
+            id: postId, company: v("p-company"), role: v("p-role"), location: v("p-location"),
+            industry: v("p-industry"), level: v("p-level"), job_url: v("p-url"),
+            referrer_name: v("p-name"), referrer_contact: v("p-contact"), slots: Number(v("p-slots"))
+          };
+          if (!input.company || !input.role || !input.location || !input.referrer_name || !input.referrer_contact || !input.job_url)
+            return setStatus(postStatus, "Please fill in every field.", true);
+          if (!/^https:\/\//i.test(input.job_url)) return setStatus(postStatus, "The job link must start with https://", true);
+          if (!(input.slots >= 1 && input.slots <= 50)) return setStatus(postStatus, "Referrals you can give must be between 1 and 50.", true);
+          run("post_offer", input, postStatus, submit).then(function (ok) {
+            if (!ok) return;
+            postId = newId();
+            ["p-company", "p-role", "p-location", "p-url", "p-name", "p-contact"].forEach(function (id) { document.getElementById(id).value = ""; });
+            document.getElementById("p-slots").value = "1";
+            setStatus(postStatus, "Your offer is live on the board. Requests will show on it, only to you.");
+          });
+        });
+        document.getElementById("post-form").addEventListener("keydown", function (e) {
+          if (e.key === "Enter" && e.target.tagName === "INPUT") submit.click();
+        });
+
+        // ---------- Post, preview, publish, edit ----------
+        function makeKey() {
+          var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", out = "";
+          var buf = new Uint32Array(12);
+          if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf);
+          else for (var i = 0; i < 12; i++) buf[i] = Math.floor(Math.random() * 4294967296);
+          for (var k = 0; k < 12; k++) { out += chars[buf[k] % chars.length]; if (k === 5) out += "-"; }
+          return out;
+        }
+        var jobId = newId("j"), jobKey = makeKey();
+        var editing = null; // {id, key}
+        var jSubmit = document.getElementById("j-submit");
+        var jPreview = document.getElementById("j-preview");
+        var jMode = document.getElementById("j-mode");
+        var jDesc = document.getElementById("j-desc");
+        var jSkills = document.getElementById("j-skills");
+        var previewBox = document.getElementById("j-preview-box");
+        var publishStatus = document.getElementById("job-publish-status");
+        var keyBox = document.getElementById("j-keybox");
+        var cancelEdit = document.getElementById("j-cancel-edit");
+        var FORM_IDS = ["j-company", "j-role", "j-location", "j-address", "j-smin", "j-smax", "j-skills", "j-desc", "j-shift",
+          "j-lastdate", "j-phone", "j-email", "j-url", "j-wdate", "j-wtime"];
+        function syncMode() { document.getElementById("j-url-field").hidden = jMode.value !== "link"; }
+        jMode.addEventListener("change", syncMode);
+        syncMode();
+        function syncDesc() { document.getElementById("j-desc-count").textContent = jDesc.value.length + "/1000"; }
+        jDesc.addEventListener("input", syncDesc);
+        function syncSkills() {
+          var box = document.getElementById("j-skills-pills");
+          box.innerHTML = "";
+          jSkills.value.split(",").map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (s) { box.appendChild(el("span", "pill", s)); });
+          box.hidden = !box.childNodes.length;
+        }
+        jSkills.addEventListener("input", syncSkills);
+        syncSkills();
+        function readForm() {
+          return {
+            company: v("j-company"), role: v("j-role"), location: v("j-location"), address: v("j-address"),
+            industry: v("j-industry"), category: v("j-category"), job_type: v("j-type"), level: v("j-level"), education: v("j-education"),
+            salary_min: Number(v("j-smin")), salary_max: Number(v("j-smax")), openings: Number(v("j-openings")),
+            phone: v("j-phone"), whatsapp: document.getElementById("j-wa").checked, email: v("j-email"),
+            skills: jSkills.value.split(",").map(function (s) { return s.trim(); }).filter(Boolean).join(", "),
+            shift: v("j-shift"), last_date: v("j-lastdate"), walkin_date: v("j-wdate"), walkin_time: v("j-wtime"),
+            urgent: document.getElementById("j-urgent").checked, description: v("j-desc"),
+            apply_mode: jMode.value, apply_url: jMode.value === "link" ? v("j-url") : ""
+          };
+        }
+        function checkForm(f) {
+          if (!f.company || !f.role || !f.location || !f.description) return "Please fill in company, job title, city and description.";
+          if (!(f.salary_min >= 1000) || !(f.salary_max >= 1000)) return "Salary is required: give a monthly range in rupees, such as 15000 to 22000.";
+          if (f.salary_max < f.salary_min) return "The top of the salary range must be at least the bottom.";
+          if (!(f.openings >= 1 && f.openings <= 999)) return "Openings must be between 1 and 999.";
+          var d = f.phone.replace(/\D/g, "");
+          if (d.length < 10 || d.length > 13) return "Add a contact phone number with 10 digits.";
+          if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return "The contact email does not look right.";
+          if (f.apply_mode === "link" && !/^https:\/\//i.test(f.apply_url)) return "The careers-page link must start with https://";
+          return "";
+        }
+        function asJob(f) {
+          return {
+            id: "preview", role: f.role, company: f.company, location: f.location, address: f.address, industry: f.industry,
+            category: f.category, jobType: f.job_type, level: f.level, education: f.education, salaryMin: f.salary_min, salaryMax: f.salary_max,
+            openings: f.openings, phone: f.phone, whatsapp: f.whatsapp, email: f.email, skills: f.skills, shift: f.shift,
+            lastDate: f.last_date, walkinDate: f.walkin_date, walkinTime: f.walkin_time, urgent: f.urgent, description: f.description,
+            applyMode: f.apply_mode, applyUrl: f.apply_url, verified: false
+          };
+        }
+        jPreview.addEventListener("click", function () {
+          var f = readForm();
+          var err = checkForm(f);
+          if (err) { previewBox.hidden = true; return setStatus(jobPostStatus, err, true); }
+          setStatus(jobPostStatus, "");
+          setStatus(publishStatus, app() ? "" : errorText({ code: "offline" }));
+          var card = document.getElementById("j-preview-card");
+          card.innerHTML = "";
+          card.appendChild(jobCard(asJob(f), true));
+          jSubmit.textContent = editing ? "Save changes" : t("btn_publish", "Publish job");
+          previewBox.hidden = false;
+          keyBox.hidden = true;
+          previewBox.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        document.getElementById("j-back").addEventListener("click", function () {
+          previewBox.hidden = true;
+          document.getElementById("j-company").focus();
+          setStatus(jobPostStatus, "Make your changes, then preview again.");
+        });
+        function resetForm() {
+          FORM_IDS.forEach(function (id) { document.getElementById(id).value = ""; });
+          document.getElementById("j-openings").value = "1";
+          document.getElementById("j-urgent").checked = false;
+          document.getElementById("j-wa").checked = true;
+          document.getElementById("j-category").value = "Other";
+          document.getElementById("j-industry").value = "Other";
+          ["j-type", "j-level", "j-education"].forEach(function (id) { document.getElementById(id).selectedIndex = 0; });
+          jMode.value = "contact"; syncMode(); syncDesc(); syncSkills();
+          editing = null;
+          cancelEdit.hidden = true;
+          previewBox.hidden = true;
+        }
+        cancelEdit.addEventListener("click", function () {
+          resetForm();
+          setStatus(jobPostStatus, "Edit cancelled. The form is ready for a new job.");
+        });
+        jSubmit.addEventListener("click", function () {
+          var f = readForm();
+          var err = checkForm(f);
+          if (err) return setStatus(publishStatus, err, true);
+          if (editing) {
+            f.job_id = editing.id; f.key = editing.key;
+            run("update_job", f, publishStatus, jSubmit).then(function (ok) {
+              if (!ok) return;
+              var id = editing.id;
+              resetForm();
+              setStatus(jobPostStatus, "Your changes are live.");
+              var c = document.getElementById("job-" + id);
+              if (c) c.scrollIntoView({ behavior: "smooth", block: "center" });
+            });
+            return;
+          }
+          f.id = jobId; f.key = jobKey;
+          run("post_job", f, publishStatus, jSubmit).then(function (ok) {
+            if (!ok) return;
+            var key = jobKey;
+            var mine = store.get("jn-keys", {}); if (!mine || typeof mine !== "object") mine = {};
+            mine[jobId] = key; store.set("jn-keys", mine);
+            jobId = newId("j"); jobKey = makeKey();
+            resetForm();
+            document.getElementById("j-keycode").textContent = key;
+            keyBox.hidden = false;
+            setStatus(jobPostStatus, "Your job is live on the board for 45 days.");
+            keyBox.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        });
+        document.getElementById("j-keycopy").addEventListener("click", function () {
+          var key = document.getElementById("j-keycode").textContent;
+          copyText(key || "No key code yet", jobPostStatus, "Key code copied. Keep it somewhere safe.");
+        });
+        document.getElementById("job-form").addEventListener("keydown", function (e) {
+          if (e.key === "Enter" && e.target.tagName === "INPUT" && e.target.type !== "checkbox") jPreview.click();
+        });
+
+        function startEdit(j, key) {
+          function set(id, val) { document.getElementById(id).value = val == null ? "" : val; }
+          function pick(id, val, fallback) { var s = document.getElementById(id); s.value = val; if (s.value !== val) s.value = fallback; }
+          set("j-company", j.company); set("j-role", j.role); set("j-location", j.location); set("j-address", j.address);
+          pick("j-category", j.category, "Other"); pick("j-industry", j.industry, "Other"); pick("j-type", j.jobType, "Full-time");
+          var lvl = { "3-6 yrs": "3-5 yrs", "6+ yrs": "5+ yrs" }[j.level] || j.level;
+          pick("j-level", lvl, "Fresher"); pick("j-education", j.education, "Any");
+          var r = j.salaryMin != null ? [j.salaryMin, j.salaryMax] : null;
+          set("j-smin", r ? r[0] : ""); set("j-smax", r ? r[1] : "");
+          set("j-openings", j.openings || 1); set("j-phone", j.phone); set("j-email", j.email); set("j-skills", j.skills);
+          set("j-desc", j.description); set("j-shift", j.shift); set("j-lastdate", j.lastDate);
+          set("j-wdate", j.walkinDate); set("j-wtime", j.walkinTime);
+          document.getElementById("j-wa").checked = j.phone ? !!j.whatsapp : true;
+          document.getElementById("j-urgent").checked = !!j.urgent;
+          pick("j-mode", j.applyMode, "contact"); set("j-url", j.applyUrl);
+          syncMode(); syncDesc(); syncSkills();
+          editing = { id: j.id, key: key || "" };
+          cancelEdit.hidden = false;
+          previewBox.hidden = true; keyBox.hidden = true;
+          setStatus(jobPostStatus, "Editing " + j.role + ". Change what you need, then preview and save." + (j.salaryMin == null ? " Add a salary range and phone number." : ""));
+          document.getElementById("post-job").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        // ---------- Manage by key code ----------
+        var mKey = document.getElementById("m-key"), mStatus = document.getElementById("m-status"), mConfirm = document.getElementById("m-confirm");
+        function keyValue() { return mKey.value.trim().toUpperCase(); }
+        function jobForKey() {
+          var key = keyValue();
+          if (!/^[A-Z0-9]{6}-[A-Z0-9]{6}$/.test(key)) { setStatus(mStatus, "A key code looks like ABC123-XYZ789.", true); return Promise.resolve(null); }
+          if (!app()) { setStatus(mStatus, errorText({ code: "offline" }), true); return Promise.resolve(null); }
+          setStatus(mStatus, "Checking…");
+          return call("jn_job_by_key", { key: key }).then(function (r) {
+            if (r.outcome !== "ok") { setStatus(mStatus, r.refusal, true); return null; }
+            var id = r.data && r.data.job_id;
+            var j = (state.jobs || []).filter(function (x) { return x.id === id; })[0];
+            if (!j) { setStatus(mStatus, "No live job matches that key code. It may be closed, past 45 days, or hidden after reports.", true); return null; }
+            setStatus(mStatus, "");
+            return { job: j, key: key };
+          }, function (err) { setStatus(mStatus, errorText(err), true); return null; });
+        }
+        document.getElementById("m-edit").addEventListener("click", function () {
+          mConfirm.hidden = true;
+          jobForKey().then(function (m) { if (m) startEdit(m.job, m.key); });
+        });
+        document.getElementById("m-close").addEventListener("click", function () {
+          jobForKey().then(function (m) {
+            if (!m) { mConfirm.hidden = true; return; }
+            document.getElementById("m-confirm-text").textContent = "Close " + m.job.role + " at " + m.job.company + "? It leaves the board for good.";
+            mConfirm.hidden = false;
+          });
+        });
+        document.getElementById("m-no").addEventListener("click", function () {
+          mConfirm.hidden = true;
+          setStatus(mStatus, "Nothing changed.");
+        });
+        var mYes = document.getElementById("m-yes");
+        mYes.addEventListener("click", function () {
+          var key = keyValue();
+          if (!/^[A-Z0-9]{6}-[A-Z0-9]{6}$/.test(key)) return setStatus(mStatus, "A key code looks like ABC123-XYZ789.", true);
+          run("close_job", { key: key }, mStatus, mYes).then(function (ok) {
+            if (!ok) return;
+            mConfirm.hidden = true; mKey.value = "";
+            setStatus(mStatus, "Your job is closed and off the board.");
+          });
+        });
+        mKey.addEventListener("keydown", function (e) { if (e.key === "Enter") document.getElementById("m-edit").click(); });
+
+        // ---------- Job alerts ----------
+        var alertId = newId("a");
+        var aSubmit = document.getElementById("a-submit"), aStatus = document.getElementById("alert-status");
+        aSubmit.addEventListener("click", function () {
+          var input = {
+            id: alertId, name: v("a-name"), contact: v("a-contact"), city: v("a-city"), category: v("a-category"),
+            consent: document.getElementById("a-consent").checked
+          };
+          if (!input.name) return setStatus(aStatus, "Please add your name.", true);
+          var isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.contact), dg = input.contact.replace(/\D/g, "");
+          if (!isEmail && (dg.length < 10 || dg.length > 13)) return setStatus(aStatus, "Add a 10-digit phone number or an email.", true);
+          if (!input.consent) return setStatus(aStatus, "Please tick the consent box.", true);
+          run("subscribe_alert", input, aStatus, aSubmit).then(function (ok) {
+            if (!ok) return;
+            alertId = newId("a");
+            ["a-name", "a-contact", "a-city"].forEach(function (id) { document.getElementById(id).value = ""; });
+            document.getElementById("a-category").value = "";
+            document.getElementById("a-consent").checked = false;
+            setStatus(aStatus, "You are signed up. Your details are private, and you can remove this sign-up anytime.");
+          });
+        });
+        document.getElementById("alert-form").addEventListener("keydown", function (e) {
+          if (e.key === "Enter" && e.target.tagName === "INPUT" && e.target.type !== "checkbox") aSubmit.click();
+        });
+        function renderMyAlerts() {
+          var mine = state.myAlerts || [];
+          var list = document.getElementById("my-alerts-list");
+          list.innerHTML = "";
+          document.getElementById("my-alerts").hidden = !mine.length;
+          mine.forEach(function (a) {
+            var li = el("li");
+            li.appendChild(el("span", "checklist__item", (a.category || "Any category") + " · " + (a.city || "Any city")));
+            var st = el("span", "checklist__note");
+            li.appendChild(st);
+            var b = button(t("remove", "Remove"), function () { run("remove_alert", { id: a.id }, aStatus, b); });
+            li.appendChild(b);
+            list.appendChild(li);
+          });
+        }
+
+        // ---------- Owner view ----------
+        var ownerStatus = document.getElementById("owner-status");
+        function renderOwner() {
+          var sec = document.getElementById("owner");
+          var wanted = state.isOwner || location.hash === "#owner";
+          sec.hidden = !wanted;
+          document.getElementById("owner-login").hidden = !!state.isOwner;
+          document.getElementById("owner-content").hidden = !state.isOwner;
+          if (ownerNotice) { setStatus(ownerStatus, ownerNotice, true); ownerNotice = ""; }
+          if (!state.isOwner) return;
+          var reps = state.reported || [], tb = document.getElementById("owner-reports");
+          tb.innerHTML = "";
+          document.getElementById("owner-reports-empty").hidden = reps.length > 0;
+          document.getElementById("owner-reports-wrap").hidden = !reps.length;
+          reps.forEach(function (r) {
+            var tr = el("tr");
+            var th = el("th", null, r.role); th.scope = "row";
+            th.appendChild(el("small", null, r.company + " · " + r.location));
+            tr.appendChild(th);
+            tr.appendChild(el("td", null, r.kind === "job" ? "Job" : "Referral"));
+            tr.appendChild(el("td", "num", String(r.count)));
+            var st = el("td"); st.appendChild(el("span", r.hidden ? "chip chip--solid" : "chip", r.hidden ? "Hidden" : "Live")); tr.appendChild(st);
+            var act = el("td"), row = el("div", "links");
+            var cb = button("Clear reports", function () { run("clear_reports", { kind: r.kind, id: r.id }, ownerStatus, cb); });
+            row.appendChild(cb);
+            var rb = button("Remove", function () {
+              run(r.kind === "job" ? "remove_job" : "remove_offer", r.kind === "job" ? { job_id: r.id } : { offer_id: r.id }, ownerStatus, rb);
+            });
+            row.appendChild(rb);
+            act.appendChild(row); tr.appendChild(act);
+            tb.appendChild(tr);
+          });
+          var subs = state.alerts || [], ab = document.getElementById("owner-alerts");
+          ab.innerHTML = "";
+          document.getElementById("owner-alerts-empty").hidden = subs.length > 0;
+          document.getElementById("owner-alerts-wrap").hidden = !subs.length;
+          subs.forEach(function (s) {
+            var tr = el("tr");
+            var th = el("th", null, s.name); th.scope = "row"; tr.appendChild(th);
+            var c = el("td");
+            var isMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.contact);
+            var a = el("a", "link", s.contact); a.href = isMail ? "mailto:" + s.contact : "tel:" + s.contact.replace(/[^\d+]/g, "");
+            c.appendChild(a); tr.appendChild(c);
+            tr.appendChild(el("td", null, s.city || "Any"));
+            tr.appendChild(el("td", null, s.category || "Any"));
+            tr.appendChild(el("td", "muted", fmtDate(s.joinedOn)));
+            var act = el("td");
+            var rb = button("Remove", function () { run("remove_alert", { id: s.id }, ownerStatus, rb); });
+            act.appendChild(rb); tr.appendChild(act);
+            ab.appendChild(tr);
+          });
+        }
+
+        // ---------- Start ----------
+        function openFromHash() {
+          var m = /^#job-(.+)$/.exec(location.hash || "");
+          if (!m) return;
+          var id = decodeURIComponent(m[1]);
+          if (!(state.jobs || []).some(function (j) { return j.id === id; })) return;
+          openDetail = id; renderJobs();
+          var c = document.getElementById("job-" + id);
+          if (c) c.scrollIntoView({ block: "center" });
+        }
+        window.addEventListener("hashchange", function () { openFromHash(); renderOwner(); if (location.hash === "#owner") showOwner(); });
+        function showOwner() {
+          var sec = document.getElementById("owner");
+          sec.hidden = false;
+          sec.scrollIntoView({ block: "start" });
+          if (!state.isOwner) { var i = document.getElementById("owner-pass"); if (i) i.focus(); }
+        }
+        var ownerOpen = document.getElementById("owner-open"), ownerPass = document.getElementById("owner-pass");
+        ownerOpen.addEventListener("click", function () {
+          var pass = ownerPass.value.trim();
+          if (pass.length < 8) return setStatus(ownerStatus, "Enter the owner passcode.", true);
+          if (!app()) return setStatus(ownerStatus, errorText({ code: "offline" }), true);
+          ownerOpen.disabled = true;
+          setStatus(ownerStatus, "Checking…");
+          setOwnerPass(pass);
+          call("jn_owner_check", {}).then(function (r) {
+            if (r.outcome !== "ok") { setOwnerPass(""); setStatus(ownerStatus, r.refusal, true); return; }
+            ownerPass.value = "";
+            return API.load().then(function (res) { if (handle(res, ownerStatus)) setStatus(ownerStatus, "Owner view is open in this tab."); });
+          }, function (err) { setOwnerPass(""); setStatus(ownerStatus, errorText(err), true); })
+            .then(function () { ownerOpen.disabled = false; });
+        });
+        ownerPass.addEventListener("keydown", function (e) { if (e.key === "Enter") ownerOpen.click(); });
+        document.getElementById("owner-lock").addEventListener("click", function () {
+          setOwnerPass("");
+          state.isOwner = false; state.alerts = []; state.reported = [];
+          render();
+          reload();
+          setStatus(ownerStatus, "Owner view locked.");
+        });
+        applyLang(store.get("jn-lang", "en"));
+        if (location.hash === "#owner") showOwner();
+        if (!app()) {
+          var off = errorText({ code: "offline" });
+          setStatus(jobsStatus, off, true);
+          setStatus(boardStatus, off, true);
+        } else {
+          setStatus(jobsStatus, "Loading jobs…");
+          setStatus(boardStatus, "Loading offers…");
+          app().load().then(function (res) {
+            setStatus(jobsStatus, "");
+            setStatus(boardStatus, "");
+            loaded = true;
+            if (!handle(res, jobsStatus)) render();
+            openFromHash();
+          }, function (err) {
+            setStatus(jobsStatus, errorText(err), true);
+            setStatus(boardStatus, errorText(err), true);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
