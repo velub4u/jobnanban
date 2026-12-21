@@ -313,8 +313,8 @@
             <h3 data-t="g_where">Where and how to reach you</h3>
             <label class="x-field"><span><span data-t="f_city">City</span></span><input id="j-location" maxlength="60" placeholder="Coimbatore" /></label>
             <label class="x-field"><span><span data-t="l_address">Full address</span> <small data-t="optional">Optional</small></span><input id="j-address" maxlength="200" placeholder="Street, area, pincode" /></label>
-            <label class="x-field"><span><span data-t="l_phone">Contact phone</span> <small id="j-phone-opt" data-t="phone_opt" hidden>Optional when candidates apply on your careers page</small></span><input id="j-phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="98765 43210" /></label>
-            <label class="x-field"><span><span data-t="l_email">Contact email</span> <small data-t="optional">Optional</small></span><input id="j-email" type="email" maxlength="120" autocomplete="email" /></label>
+            <label class="x-field"><span><span data-t="l_phone">Contact phone</span> <small id="j-phone-opt" data-t="phone_opt" hidden>Optional when candidates apply on your careers page</small><small id="j-phone-or" data-t="phone_or" hidden>Phone or email: give at least one</small></span><input id="j-phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="98765 43210" /></label>
+            <label class="x-field"><span><span data-t="l_email">Contact email</span> <small id="j-email-opt" data-t="optional">Optional</small><small id="j-email-or" data-t="email_or" hidden>Needed if you give no phone</small></span><input id="j-email" type="email" maxlength="120" autocomplete="email" /></label>
             <label class="x-check x-wide"><input type="checkbox" id="j-wa" checked /><span data-t="l_wa">This number is on WhatsApp</span></label>
             <label class="x-field"><span><span data-t="l_mode">How to apply</span></span>
               <select id="j-mode">
@@ -954,7 +954,7 @@
             g_job: "வேலை விவரம்", l_company: "நிறுவனத்தின் பெயர்", l_role: "பதவி", l_category: "வகை", l_education: "கல்வி", l_openings: "காலியிடங்கள்",
             l_smin: "சம்பளம் முதல்", l_smax: "சம்பளம் வரை", l_salhide: "சம்பளம் வெளியிடப்படவில்லை", sal_nd: "சம்பளம் வெளியிடப்படவில்லை", l_skills: "திறமைகள்", l_skills_hint: "காற்புள்ளியால் பிரிக்கவும்", l_desc: "வேலை விளக்கம்",
             l_shift: "வேலை நேரம்", optional: "விருப்பம்", l_lastdate: "விண்ணப்பிக்க கடைசி நாள்", l_urgent: "அவசர ஆட்சேர்ப்பு: Urgent குறி காட்டு",
-            g_where: "இடம் மற்றும் தொடர்பு", l_address: "முழு முகவரி", l_phone: "தொடர்பு எண்", phone_opt: "உங்கள் careers பக்கத்தில் விண்ணப்பித்தால் தேவையில்லை", l_email: "மின்னஞ்சல்", l_wa: "இந்த எண் WhatsApp-இல் உள்ளது",
+            g_where: "இடம் மற்றும் தொடர்பு", l_address: "முழு முகவரி", l_phone: "தொடர்பு எண்", phone_opt: "உங்கள் careers பக்கத்தில் விண்ணப்பித்தால் தேவையில்லை", phone_or: "எண் அல்லது மின்னஞ்சல்: குறைந்தது ஒன்று தேவை", email_or: "தொலைபேசி எண் இல்லையென்றால் தேவை", l_email: "மின்னஞ்சல்", l_wa: "இந்த எண் WhatsApp-இல் உள்ளது",
             l_mode: "எப்படி விண்ணப்பிப்பது", m_contact: "அழைப்பு, WhatsApp அல்லது மின்னஞ்சல்", m_here: "இந்த தளத்திலும் விண்ணப்பம் பெறு", m_link: "எங்கள் careers பக்க இணைப்பும்",
             l_url: "Careers பக்க இணைப்பு", g_walkin: "நேர்காணல் (Walk-in)", l_wdate: "Walk-in தேதி", l_wtime: "Walk-in நேரம்",
             btn_preview: "முன்னோட்டம்", btn_cancel_edit: "திருத்தத்தை ரத்து செய்", preview_note: "தேடுபவர்கள் உங்கள் வேலையை இப்படித்தான் பார்ப்பார்கள். சரிபார்த்து வெளியிடுங்கள்.",
@@ -975,7 +975,7 @@
             rf5_h: "சாட்டில் மட்டும் நேர்காணல்", rf5_p: "அழைப்பு இல்லை, வீடியோ இல்லை, அலுவலகம் இல்லை: Telegram அல்லது WhatsApp சாட் மட்டும். கவனம்.",
             report_h: "எப்படி புகார் செய்வது", report_p: "வேலை அட்டையில் புகார் அழுத்துங்கள். 3 புகார்கள் வந்தால் நாங்கள் சரிபார்க்கும் வரை வேலை மறையும். அவசரத்திற்கு bhavanihere369@gmail.com. பணம் இழந்தால் சைபர் குற்ற உதவி எண் 1930 அல்லது cybercrime.gov.in.",
             promise_h: "எங்கள் பாதுகாப்பு உறுதி", faq_h: "அடிக்கடி கேட்கப்படும் கேள்விகள்.",
-            call: "அழை", email: "மின்னஞ்சல்", save: "சேமி", saved: "சேமித்தது", share: "பகிர்", report: "புகார்", details: "விவரங்கள்", hide_details: "விவரங்களை மறை",
+            call: "அழை", email: "மின்னஞ்சல்", email_cv: "CV மின்னஞ்சல் செய்", save: "சேமி", saved: "சேமித்தது", share: "பகிர்", report: "புகார்", details: "விவரங்கள்", hide_details: "விவரங்களை மறை",
             urgent: "அவசரம்", verified: "சரிபார்க்கப்பட்ட முதலாளி", posted_today: "இன்று பதிவிட்டது", day_ago: "1 நாள் முன்", days_ago: "{n} நாட்களுக்கு முன்",
             copy_link: "இணைப்பை நகலெடு", wa_share: "WhatsApp-இல் பகிர்", link_copied: "இணைப்பு நகலெடுக்கப்பட்டது.", jobs_n: "{n} வேலைகள்", jobs_of: "{n} / {t} வேலைகள்",
             remove: "நீக்கு", view: "வேலையைப் பார்", closed_note: "இனி பட்டியலில் இல்லை", edit: "திருத்து", all: "அனைத்தும்",
@@ -1001,7 +1001,7 @@
             g_job: "नौकरी", l_company: "कंपनी का नाम", l_role: "पद", l_category: "श्रेणी", l_education: "शिक्षा", l_openings: "पद संख्या",
             l_smin: "वेतन से", l_smax: "वेतन तक", l_salhide: "वेतन नहीं बताया गया", sal_nd: "वेतन नहीं बताया गया", l_skills: "स्किल", l_skills_hint: "कॉमा से अलग करें", l_desc: "नौकरी का विवरण",
             l_shift: "शिफ़्ट का समय", optional: "वैकल्पिक", l_lastdate: "आवेदन की आख़िरी तारीख़", l_urgent: "तुरंत भर्ती: Urgent टैग दिखाएँ",
-            g_where: "जगह और संपर्क", l_address: "पूरा पता", l_phone: "संपर्क फ़ोन", phone_opt: "अगर उम्मीदवार आपके करियर पेज पर आवेदन करें तो ज़रूरी नहीं", l_email: "संपर्क ईमेल", l_wa: "यह नंबर WhatsApp पर है",
+            g_where: "जगह और संपर्क", l_address: "पूरा पता", l_phone: "संपर्क फ़ोन", phone_opt: "अगर उम्मीदवार आपके करियर पेज पर आवेदन करें तो ज़रूरी नहीं", phone_or: "फ़ोन या ईमेल: कम से कम एक दें", email_or: "फ़ोन नंबर न हो तो ज़रूरी", l_email: "संपर्क ईमेल", l_wa: "यह नंबर WhatsApp पर है",
             l_mode: "आवेदन कैसे करें", m_contact: "कॉल, WhatsApp या ईमेल", m_here: "इस साइट पर भी आवेदन लें", m_link: "हमारे करियर पेज का लिंक भी",
             l_url: "करियर पेज लिंक", g_walkin: "वॉक-इन इंटरव्यू", l_wdate: "वॉक-इन तारीख़", l_wtime: "वॉक-इन समय",
             btn_preview: "पूर्वावलोकन", btn_cancel_edit: "बदलाव रद्द करें", preview_note: "नौकरी ढूँढने वाले आपकी नौकरी ऐसे देखेंगे। जाँचें, फिर प्रकाशित करें।",
@@ -1022,7 +1022,7 @@
             rf5_h: "इंटरव्यू सिर्फ़ चैट पर", rf5_p: "न कॉल, न वीडियो, न ऑफ़िस: सिर्फ़ Telegram या WhatsApp चैट। सावधान रहें।",
             report_h: "रिपोर्ट कैसे करें", report_p: "नौकरी कार्ड पर रिपोर्ट दबाएँ। 3 रिपोर्ट पर नौकरी हमारी जाँच तक छिप जाती है। ज़रूरी हो तो bhavanihere369@gmail.com पर ईमेल करें। पैसे गए हों तो साइबर क्राइम हेल्पलाइन 1930 या cybercrime.gov.in।",
             promise_h: "हमारा सुरक्षा वादा", faq_h: "अक्सर पूछे जाने वाले सवाल।",
-            call: "कॉल", email: "ईमेल", save: "सहेजें", saved: "सहेजा", share: "शेयर", report: "रिपोर्ट", details: "विवरण", hide_details: "विवरण छिपाएँ",
+            call: "कॉल", email: "ईमेल", email_cv: "CV ईमेल करें", save: "सहेजें", saved: "सहेजा", share: "शेयर", report: "रिपोर्ट", details: "विवरण", hide_details: "विवरण छिपाएँ",
             urgent: "तुरंत", verified: "सत्यापित नियोक्ता", posted_today: "आज पोस्ट किया", day_ago: "1 दिन पहले", days_ago: "{n} दिन पहले",
             copy_link: "लिंक कॉपी करें", wa_share: "WhatsApp पर शेयर करें", link_copied: "लिंक कॉपी हो गया।", jobs_n: "{n} नौकरियाँ", jobs_of: "{t} में से {n} नौकरियाँ",
             remove: "हटाएँ", view: "नौकरी देखें", closed_note: "अब लिस्ट में नहीं", edit: "बदलें", all: "सभी",
@@ -1132,7 +1132,13 @@
           row("Last date to apply", j.lastDate ? fmtDate(j.lastDate) : "");
           if (j.walkinDate || j.walkinTime) row("Walk-in", [j.walkinDate ? fmtDate(j.walkinDate) : "", j.walkinTime].filter(Boolean).join(", "));
           row("Industry", j.industry);
-          row("Contact", [j.phone, j.email].filter(Boolean).join(" · "));
+          if (j.phone || j.email) {
+            var cdd = el("dd");
+            if (j.phone) { var tl = el("a", "link", j.phone); tl.href = "tel:" + j.phone.replace(/[^\d+]/g, ""); cdd.appendChild(tl); }
+            if (j.phone && j.email) cdd.appendChild(document.createTextNode(" · "));
+            if (j.email) { var ml = el("a", "link", j.email); ml.href = "mailto:" + j.email + "?subject=" + encodeURIComponent(j.role + " (JobNanban)"); cdd.appendChild(ml); }
+            dl.appendChild(el("dt", null, "Contact")); dl.appendChild(cdd);
+          }
           row("Listed until", j.openUntil ? fmtDate(j.openUntil) : "");
           return dl;
         }
@@ -1162,7 +1168,7 @@
           if (j.phone) contact.appendChild(linkBtn(t("call", "Call"), "tel:" + j.phone.replace(/[^\d+]/g, "")));
           var wa = j.whatsapp ? waNumber(j.phone) : null;
           if (wa) contact.appendChild(linkBtn("WhatsApp", "https://wa.me/" + wa + "?text=" + encodeURIComponent("Hi, I saw your job on JobNanban: " + j.role), true));
-          if (j.email) contact.appendChild(linkBtn(t("email", "Email"), "mailto:" + j.email + "?subject=" + encodeURIComponent(j.role + " (JobNanban)")));
+          if (j.email) contact.appendChild(linkBtn(j.phone ? t("email", "Email") : t("email_cv", "Email CV"), "mailto:" + j.email + "?subject=" + encodeURIComponent(j.role + " (JobNanban)")));
           var url = j.applyMode === "link" ? safeUrl(j.applyUrl) : null;
           if (url) contact.appendChild(linkBtn("Apply on careers page", url, true));
           if (preview) { if (contact.childNodes.length) card.appendChild(contact); return card; }
@@ -1468,14 +1474,25 @@
         function syncMode() {
           document.getElementById("j-url-field").hidden = jMode.value !== "link";
           document.getElementById("j-phone-opt").hidden = jMode.value !== "link";
+          var orMode = jMode.value === "contact";
+          document.getElementById("j-phone-or").hidden = !orMode;
+          document.getElementById("j-email-or").hidden = !orMode;
+          document.getElementById("j-email-opt").hidden = orMode;
         }
+        function syncWa() {
+          var wa = document.getElementById("j-wa"), has = !!document.getElementById("j-phone").value.replace(/\D/g, "");
+          wa.disabled = !has; if (!has) wa.checked = false;
+        }
+        document.getElementById("j-phone").addEventListener("input", function () {
+          var wa = document.getElementById("j-wa"); var was = wa.disabled; syncWa(); if (was && !wa.disabled) wa.checked = true;
+        });
         var jSalHide = document.getElementById("j-salhide");
         function syncSal() {
           ["j-smin", "j-smax"].forEach(function (id) { var i = document.getElementById(id); i.disabled = jSalHide.checked; if (jSalHide.checked) i.value = ""; });
         }
         jSalHide.addEventListener("change", syncSal);
         jMode.addEventListener("change", syncMode);
-        syncMode();
+        syncMode(); syncWa();
         function syncDesc() { document.getElementById("j-desc-count").textContent = jDesc.value.length + "/1000"; }
         jDesc.addEventListener("input", syncDesc);
         function syncSkills() {
@@ -1493,7 +1510,7 @@
             salary_hidden: jSalHide.checked,
             salary_min: jSalHide.checked ? null : Number(v("j-smin")), salary_max: jSalHide.checked ? null : Number(v("j-smax")),
             openings: Number(v("j-openings")),
-            phone: v("j-phone"), whatsapp: !!v("j-phone") && document.getElementById("j-wa").checked, email: v("j-email"),
+            phone: v("j-phone"), whatsapp: !!v("j-phone").replace(/\D/g, "") && document.getElementById("j-wa").checked, email: v("j-email"),
             skills: jSkills.value.split(",").map(function (s) { return s.trim(); }).filter(Boolean).join(", "),
             shift: v("j-shift"), last_date: v("j-lastdate"), walkin_date: v("j-wdate"), walkin_time: v("j-wtime"),
             urgent: document.getElementById("j-urgent").checked, description: v("j-desc"),
@@ -1508,8 +1525,10 @@
           }
           if (!(f.openings >= 1 && f.openings <= 999)) return "Openings must be between 1 and 999.";
           var d = f.phone.replace(/\D/g, "");
-          if (!(f.apply_mode === "link" && d === "") && (d.length < 10 || d.length > 13)) return "Add a contact phone number with 10 digits.";
           if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return "The contact email does not look right.";
+          if (d !== "" && (d.length < 10 || d.length > 13)) return "Add a contact phone number with 10 digits.";
+          if (f.apply_mode === "contact" && d === "" && !f.email) return "Add a contact phone number or email.";
+          if (f.apply_mode === "here" && d === "") return "Add a contact phone number with 10 digits.";
           if (f.apply_mode === "link" && !/^https:\/\//i.test(f.apply_url)) return "The careers-page link must start with https://";
           return "";
         }
@@ -1545,7 +1564,7 @@
           FORM_IDS.forEach(function (id) { document.getElementById(id).value = ""; });
           document.getElementById("j-openings").value = "1";
           document.getElementById("j-urgent").checked = false;
-          document.getElementById("j-wa").checked = true;
+          document.getElementById("j-wa").checked = true; syncWa();
           jSalHide.checked = false; syncSal();
           document.getElementById("j-category").value = "Other";
           document.getElementById("j-industry").value = "Other";
@@ -1611,6 +1630,7 @@
           set("j-desc", j.description); set("j-shift", j.shift); set("j-lastdate", j.lastDate);
           set("j-wdate", j.walkinDate); set("j-wtime", j.walkinTime);
           document.getElementById("j-wa").checked = j.phone ? !!j.whatsapp : true;
+          syncWa();
           document.getElementById("j-urgent").checked = !!j.urgent;
           pick("j-mode", j.applyMode, "contact"); set("j-url", j.applyUrl);
           syncMode(); syncDesc(); syncSkills();
