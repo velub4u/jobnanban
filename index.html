@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>JobNanban · Free job portal for India</title>
-    <meta name="description" content="JobNanban is a free job portal for India. Find jobs near you with salary on every listing, call or WhatsApp employers directly, and post jobs free. English, Tamil and Hindi." />
+    <meta name="description" content="JobNanban is a free job portal for India. Find jobs near you with salary shown upfront, call or WhatsApp employers directly, and post jobs free. English, Tamil and Hindi." />
     <link rel="canonical" href="https://jobnanban.com/" />
     <meta name="theme-color" content="#111111" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -13,13 +13,13 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="JobNanban" />
     <meta property="og:title" content="JobNanban · Free job portal for India" />
-    <meta property="og:description" content="Free for job seekers. Free for employers. Salary on every job, call or WhatsApp employers directly." />
+    <meta property="og:description" content="Free for job seekers. Free for employers. Salary shown upfront, call or WhatsApp employers directly." />
     <meta property="og:url" content="https://jobnanban.com/" />
     <meta property="og:image" content="https://jobnanban.com/hero.jpg" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="JobNanban · Free job portal for India" />
-    <meta name="twitter:description" content="Free for job seekers. Free for employers. Salary on every job." />
+    <meta name="twitter:description" content="Free for job seekers. Free for employers. Salary shown upfront." />
     <meta name="twitter:image" content="https://jobnanban.com/hero.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -178,8 +178,8 @@
               <p data-t="why2_p">Every listing stays up for 45 days, then hides itself, so the board stays fresh.</p>
             </div>
             <div>
-              <h3 data-t="why3_h">Salary on every job</h3>
-              <p data-t="why3_p">Employers must give a salary range before a job goes live.</p>
+              <h3 data-t="why3_h">Salary shown upfront</h3>
+              <p data-t="why3_p">Employers give a salary range, or say plainly when it is not disclosed.</p>
             </div>
             <div>
               <h3 data-t="why4_h">Call or WhatsApp directly</h3>
@@ -269,7 +269,7 @@
         <section class="section" id="post-job" data-nav="Post a job">
           <div class="head">
             <h2 data-t="post_h">Post a job free.</h2>
-            <p class="head__sub" data-t="post_sub">For employers and recruiters. Salary is required. Your job stays live for 45 days, and you get a key code to edit or close it.</p>
+            <p class="head__sub" data-t="post_sub">For employers and recruiters. Give a salary range or mark it not disclosed. Your job stays live for 45 days, and you get a key code to edit or close it.</p>
           </div>
           <div class="x-form" id="job-form">
             <h3 data-t="g_job">The job</h3>
@@ -302,6 +302,7 @@
             <label class="x-field"><span><span data-t="l_openings">Openings</span></span><input id="j-openings" type="number" min="1" max="999" value="1" inputmode="numeric" /></label>
             <label class="x-field"><span><span data-t="l_smin">Salary from</span> <small>₹ / month</small></span><input id="j-smin" type="number" min="1000" step="500" inputmode="numeric" placeholder="15000" /></label>
             <label class="x-field"><span><span data-t="l_smax">Salary to</span> <small>₹ / month</small></span><input id="j-smax" type="number" min="1000" step="500" inputmode="numeric" placeholder="22000" /></label>
+            <label class="x-check x-wide"><input type="checkbox" id="j-salhide" /><span data-t="l_salhide">Salary not disclosed</span></label>
             <label class="x-field x-wide"><span><span data-t="l_skills">Skills</span> <small data-t="l_skills_hint">Separate with commas</small></span><input id="j-skills" maxlength="200" placeholder="Tally, GST filing, MS Excel" /></label>
             <p class="x-wide x-pills" id="j-skills-pills" aria-hidden="true"></p>
             <label class="x-field x-wide"><span><span data-t="l_desc">Job description</span> <small id="j-desc-count">0/1000</small></span><textarea id="j-desc" maxlength="1000" placeholder="What the job involves and who should apply"></textarea></label>
@@ -312,7 +313,7 @@
             <h3 data-t="g_where">Where and how to reach you</h3>
             <label class="x-field"><span><span data-t="f_city">City</span></span><input id="j-location" maxlength="60" placeholder="Coimbatore" /></label>
             <label class="x-field"><span><span data-t="l_address">Full address</span> <small data-t="optional">Optional</small></span><input id="j-address" maxlength="200" placeholder="Street, area, pincode" /></label>
-            <label class="x-field"><span><span data-t="l_phone">Contact phone</span></span><input id="j-phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="98765 43210" /></label>
+            <label class="x-field"><span><span data-t="l_phone">Contact phone</span> <small id="j-phone-opt" data-t="phone_opt" hidden>Optional when candidates apply on your careers page</small></span><input id="j-phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="98765 43210" /></label>
             <label class="x-field"><span><span data-t="l_email">Contact email</span> <small data-t="optional">Optional</small></span><input id="j-email" type="email" maxlength="120" autocomplete="email" /></label>
             <label class="x-check x-wide"><input type="checkbox" id="j-wa" checked /><span data-t="l_wa">This number is on WhatsApp</span></label>
             <label class="x-field"><span><span data-t="l_mode">How to apply</span></span>
@@ -488,7 +489,7 @@
             <div>
               <h3 data-t="how_emp">For employers</h3>
               <ul>
-                <li>Post a job free, with salary and your contact number.</li>
+                <li>Post a job free, with salary and your contact number (or your careers-page link).</li>
                 <li>Take calls and WhatsApp messages, applications here, or link your careers page.</li>
                 <li>Edit or close the job anytime with your key code.</li>
               </ul>
@@ -546,7 +547,7 @@
             </div>
             <div>
               <h3>Who can post jobs?</h3>
-              <p>Any employer or recruiter. No sign-up needed. A salary range and a contact number are required.</p>
+              <p>Any employer or recruiter. No sign-up needed. Give a salary range or mark it not disclosed. A contact number is required, unless candidates apply on your own careers page.</p>
             </div>
             <div>
               <h3>Do referrals guarantee a job?</h3>
@@ -941,7 +942,7 @@
             why_h: "ஏன் JobNanban: இலவசம், நேரடி, சம்பளம் தெளிவு.",
             why1_h: "இலவசமாக வேலை பதிவிடுங்கள்", why1_p: "பல தளங்கள் முதலாளிகளிடம் கட்டணம் வசூலிக்கின்றன, எ.கா. Apna ₹699 முதல், WorkIndia 30 நாட்களுக்கு ₹2,350. இங்கே ₹0.",
             why2_h: "வேலைகள் 45 நாட்கள் இருக்கும்", why2_p: "ஒவ்வொரு பதிவும் 45 நாட்கள் இருக்கும், பின் தானாக மறையும்.",
-            why3_h: "ஒவ்வொரு வேலையிலும் சம்பளம்", why3_p: "வேலை வெளியாகும் முன் முதலாளி சம்பள வரம்பைக் கொடுக்க வேண்டும்.",
+            why3_h: "சம்பளம் முன்கூட்டியே", why3_p: "முதலாளி சம்பள வரம்பைக் கொடுப்பார், அல்லது வெளியிடப்படவில்லை என்று தெளிவாகச் சொல்வார்.",
             why4_h: "நேரடியாக அழைக்கவும் அல்லது WhatsApp", why4_p: "முதலாளியை நீங்களே தொடர்பு கொள்ளுங்கள். இடைத்தரகர் இல்லை, ஆப் தேவையில்லை.",
             jobs_h: "உங்கள் அருகில் வேலை தேடுங்கள்.", jobs_sub: "பதவி, நிறுவனம் அல்லது திறமை மூலம் தேடுங்கள். ஒவ்வொரு பதிவும் 45 நாட்கள்; 3 புகார்கள் வந்தால் மறையும்.",
             search_ph: "பதவி, நிறுவனம் அல்லது திறமை", filters: "வடிகட்டிகள்", f_city: "நகரம்", any: "எதுவும்", f_industry: "துறை", f_exp: "அனுபவம்",
@@ -949,11 +950,11 @@
             sort: "வரிசை", sort_new: "புதியவை", sort_sal: "அதிக சம்பளம்", f_verified: "சரிபார்க்கப்பட்ட முதலாளிகள் மட்டும்", clear: "வடிகட்டிகளை அழி",
             empty_h: "முதல் வேலையை நீங்களே பதிவிடுங்கள்", empty_p: "இன்னும் வேலைகள் இல்லை. பதிவிடுவது எப்போதும் இலவசம்.",
             nomatch_h: "இந்த வடிகட்டிகளுக்கு வேலைகள் இல்லை", nomatch_p: "வேறு வகை, நகரம் அல்லது சம்பளத்தை முயற்சிக்கவும்.",
-            post_h: "இலவசமாக வேலை பதிவிடுங்கள்.", post_sub: "முதலாளிகள் மற்றும் ஆட்சேர்ப்பாளர்களுக்கு. சம்பளம் கட்டாயம். 45 நாட்கள் இருக்கும்; திருத்த அல்லது மூட ஒரு குறியீடு கிடைக்கும்.",
+            post_h: "இலவசமாக வேலை பதிவிடுங்கள்.", post_sub: "முதலாளிகள் மற்றும் ஆட்சேர்ப்பாளர்களுக்கு. சம்பள வரம்பு கொடுக்கவும் அல்லது வெளியிடப்படவில்லை எனக் குறிக்கவும். 45 நாட்கள் இருக்கும்; திருத்த அல்லது மூட ஒரு குறியீடு கிடைக்கும்.",
             g_job: "வேலை விவரம்", l_company: "நிறுவனத்தின் பெயர்", l_role: "பதவி", l_category: "வகை", l_education: "கல்வி", l_openings: "காலியிடங்கள்",
-            l_smin: "சம்பளம் முதல்", l_smax: "சம்பளம் வரை", l_skills: "திறமைகள்", l_skills_hint: "காற்புள்ளியால் பிரிக்கவும்", l_desc: "வேலை விளக்கம்",
+            l_smin: "சம்பளம் முதல்", l_smax: "சம்பளம் வரை", l_salhide: "சம்பளம் வெளியிடப்படவில்லை", sal_nd: "சம்பளம் வெளியிடப்படவில்லை", l_skills: "திறமைகள்", l_skills_hint: "காற்புள்ளியால் பிரிக்கவும்", l_desc: "வேலை விளக்கம்",
             l_shift: "வேலை நேரம்", optional: "விருப்பம்", l_lastdate: "விண்ணப்பிக்க கடைசி நாள்", l_urgent: "அவசர ஆட்சேர்ப்பு: Urgent குறி காட்டு",
-            g_where: "இடம் மற்றும் தொடர்பு", l_address: "முழு முகவரி", l_phone: "தொடர்பு எண்", l_email: "மின்னஞ்சல்", l_wa: "இந்த எண் WhatsApp-இல் உள்ளது",
+            g_where: "இடம் மற்றும் தொடர்பு", l_address: "முழு முகவரி", l_phone: "தொடர்பு எண்", phone_opt: "உங்கள் careers பக்கத்தில் விண்ணப்பித்தால் தேவையில்லை", l_email: "மின்னஞ்சல்", l_wa: "இந்த எண் WhatsApp-இல் உள்ளது",
             l_mode: "எப்படி விண்ணப்பிப்பது", m_contact: "அழைப்பு, WhatsApp அல்லது மின்னஞ்சல்", m_here: "இந்த தளத்திலும் விண்ணப்பம் பெறு", m_link: "எங்கள் careers பக்க இணைப்பும்",
             l_url: "Careers பக்க இணைப்பு", g_walkin: "நேர்காணல் (Walk-in)", l_wdate: "Walk-in தேதி", l_wtime: "Walk-in நேரம்",
             btn_preview: "முன்னோட்டம்", btn_cancel_edit: "திருத்தத்தை ரத்து செய்", preview_note: "தேடுபவர்கள் உங்கள் வேலையை இப்படித்தான் பார்ப்பார்கள். சரிபார்த்து வெளியிடுங்கள்.",
@@ -988,7 +989,7 @@
             why_h: "JobNanban क्यों: मुफ़्त, सीधा, और वेतन साफ़।",
             why1_h: "नौकरी मुफ़्त पोस्ट करें", why1_p: "कई पोर्टल नियोक्ताओं से शुल्क लेते हैं, जैसे Apna ₹699 से, WorkIndia 30 दिन के ₹2,350। यहाँ ₹0।",
             why2_h: "नौकरी 45 दिन लाइव रहती है", why2_p: "हर लिस्टिंग 45 दिन रहती है, फिर अपने-आप छिप जाती है।",
-            why3_h: "हर नौकरी पर वेतन", why3_p: "नौकरी लाइव होने से पहले नियोक्ता को वेतन सीमा देनी होती है।",
+            why3_h: "वेतन पहले से साफ़", why3_p: "नियोक्ता वेतन सीमा देते हैं, या साफ़ बताते हैं कि वेतन नहीं बताया गया।",
             why4_h: "सीधे कॉल या WhatsApp करें", why4_p: "नियोक्ता से खुद बात करें। कोई बिचौलिया नहीं, कोई ऐप नहीं।",
             jobs_h: "अपने पास नौकरी खोजें।", jobs_sub: "पद, कंपनी या स्किल से खोजें। हर लिस्टिंग 45 दिन रहती है; 3 रिपोर्ट पर छिप जाती है।",
             search_ph: "पद, कंपनी या स्किल", filters: "फ़िल्टर", f_city: "शहर", any: "कोई भी", f_industry: "उद्योग", f_exp: "अनुभव", f_type: "नौकरी का प्रकार",
@@ -996,11 +997,11 @@
             sort: "क्रम", sort_new: "नई पहले", sort_sal: "ज़्यादा वेतन", f_verified: "केवल सत्यापित नियोक्ता", clear: "फ़िल्टर हटाएँ",
             empty_h: "पहली नौकरी आप पोस्ट करें", empty_p: "अभी कोई नौकरी नहीं। पोस्ट करना हमेशा मुफ़्त है।",
             nomatch_h: "इन फ़िल्टर से कोई नौकरी नहीं मिली", nomatch_p: "दूसरी श्रेणी, शहर या वेतन आज़माएँ।",
-            post_h: "मुफ़्त में नौकरी पोस्ट करें।", post_sub: "नियोक्ताओं और रिक्रूटर्स के लिए। वेतन ज़रूरी है। नौकरी 45 दिन लाइव रहती है; बदलने या बंद करने के लिए एक कोड मिलेगा।",
+            post_h: "मुफ़्त में नौकरी पोस्ट करें।", post_sub: "नियोक्ताओं और रिक्रूटर्स के लिए। वेतन सीमा दें या 'वेतन नहीं बताया' चुनें। नौकरी 45 दिन लाइव रहती है; बदलने या बंद करने के लिए एक कोड मिलेगा।",
             g_job: "नौकरी", l_company: "कंपनी का नाम", l_role: "पद", l_category: "श्रेणी", l_education: "शिक्षा", l_openings: "पद संख्या",
-            l_smin: "वेतन से", l_smax: "वेतन तक", l_skills: "स्किल", l_skills_hint: "कॉमा से अलग करें", l_desc: "नौकरी का विवरण",
+            l_smin: "वेतन से", l_smax: "वेतन तक", l_salhide: "वेतन नहीं बताया गया", sal_nd: "वेतन नहीं बताया गया", l_skills: "स्किल", l_skills_hint: "कॉमा से अलग करें", l_desc: "नौकरी का विवरण",
             l_shift: "शिफ़्ट का समय", optional: "वैकल्पिक", l_lastdate: "आवेदन की आख़िरी तारीख़", l_urgent: "तुरंत भर्ती: Urgent टैग दिखाएँ",
-            g_where: "जगह और संपर्क", l_address: "पूरा पता", l_phone: "संपर्क फ़ोन", l_email: "संपर्क ईमेल", l_wa: "यह नंबर WhatsApp पर है",
+            g_where: "जगह और संपर्क", l_address: "पूरा पता", l_phone: "संपर्क फ़ोन", phone_opt: "अगर उम्मीदवार आपके करियर पेज पर आवेदन करें तो ज़रूरी नहीं", l_email: "संपर्क ईमेल", l_wa: "यह नंबर WhatsApp पर है",
             l_mode: "आवेदन कैसे करें", m_contact: "कॉल, WhatsApp या ईमेल", m_here: "इस साइट पर भी आवेदन लें", m_link: "हमारे करियर पेज का लिंक भी",
             l_url: "करियर पेज लिंक", g_walkin: "वॉक-इन इंटरव्यू", l_wdate: "वॉक-इन तारीख़", l_wtime: "वॉक-इन समय",
             btn_preview: "पूर्वावलोकन", btn_cancel_edit: "बदलाव रद्द करें", preview_note: "नौकरी ढूँढने वाले आपकी नौकरी ऐसे देखेंगे। जाँचें, फिर प्रकाशित करें।",
@@ -1061,10 +1062,12 @@
         function salaryText(j) {
           if (j.salaryMin != null && j.salaryMax != null)
             return "₹" + inr(j.salaryMin) + (j.salaryMax !== j.salaryMin ? "–" + inr(j.salaryMax) : "") + " / month";
-          return j.salary || "";
+          if (!j.salary || /not disclosed/i.test(j.salary)) return t("sal_nd", "Salary not disclosed");
+          return j.salary;
         }
         function salaryRange(j) {
           if (j.salaryMin != null && j.salaryMax != null) return [j.salaryMin, j.salaryMax];
+          if (/not disclosed/i.test(j.salary || "")) return null;
           var m = (j.salary || "").replace(/,/g, "").match(/\d+(\.\d+)?/g);
           if (!m) return null;
           var nums = m.map(Number);
@@ -1462,7 +1465,15 @@
         var cancelEdit = document.getElementById("j-cancel-edit");
         var FORM_IDS = ["j-company", "j-role", "j-location", "j-address", "j-smin", "j-smax", "j-skills", "j-desc", "j-shift",
           "j-lastdate", "j-phone", "j-email", "j-url", "j-wdate", "j-wtime"];
-        function syncMode() { document.getElementById("j-url-field").hidden = jMode.value !== "link"; }
+        function syncMode() {
+          document.getElementById("j-url-field").hidden = jMode.value !== "link";
+          document.getElementById("j-phone-opt").hidden = jMode.value !== "link";
+        }
+        var jSalHide = document.getElementById("j-salhide");
+        function syncSal() {
+          ["j-smin", "j-smax"].forEach(function (id) { var i = document.getElementById(id); i.disabled = jSalHide.checked; if (jSalHide.checked) i.value = ""; });
+        }
+        jSalHide.addEventListener("change", syncSal);
         jMode.addEventListener("change", syncMode);
         syncMode();
         function syncDesc() { document.getElementById("j-desc-count").textContent = jDesc.value.length + "/1000"; }
@@ -1479,8 +1490,10 @@
           return {
             company: v("j-company"), role: v("j-role"), location: v("j-location"), address: v("j-address"),
             industry: v("j-industry"), category: v("j-category"), job_type: v("j-type"), level: v("j-level"), education: v("j-education"),
-            salary_min: Number(v("j-smin")), salary_max: Number(v("j-smax")), openings: Number(v("j-openings")),
-            phone: v("j-phone"), whatsapp: document.getElementById("j-wa").checked, email: v("j-email"),
+            salary_hidden: jSalHide.checked,
+            salary_min: jSalHide.checked ? null : Number(v("j-smin")), salary_max: jSalHide.checked ? null : Number(v("j-smax")),
+            openings: Number(v("j-openings")),
+            phone: v("j-phone"), whatsapp: !!v("j-phone") && document.getElementById("j-wa").checked, email: v("j-email"),
             skills: jSkills.value.split(",").map(function (s) { return s.trim(); }).filter(Boolean).join(", "),
             shift: v("j-shift"), last_date: v("j-lastdate"), walkin_date: v("j-wdate"), walkin_time: v("j-wtime"),
             urgent: document.getElementById("j-urgent").checked, description: v("j-desc"),
@@ -1489,11 +1502,13 @@
         }
         function checkForm(f) {
           if (!f.company || !f.role || !f.location || !f.description) return "Please fill in company, job title, city and description.";
-          if (!(f.salary_min >= 1000) || !(f.salary_max >= 1000)) return "Salary is required: give a monthly range in rupees, such as 15000 to 22000.";
-          if (f.salary_max < f.salary_min) return "The top of the salary range must be at least the bottom.";
+          if (!f.salary_hidden) {
+            if (!(f.salary_min >= 1000) || !(f.salary_max >= 1000)) return "Give a monthly salary range in rupees, such as 15000 to 22000, or tick Salary not disclosed.";
+            if (f.salary_max < f.salary_min) return "The top of the salary range must be at least the bottom.";
+          }
           if (!(f.openings >= 1 && f.openings <= 999)) return "Openings must be between 1 and 999.";
           var d = f.phone.replace(/\D/g, "");
-          if (d.length < 10 || d.length > 13) return "Add a contact phone number with 10 digits.";
+          if (!(f.apply_mode === "link" && d === "") && (d.length < 10 || d.length > 13)) return "Add a contact phone number with 10 digits.";
           if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return "The contact email does not look right.";
           if (f.apply_mode === "link" && !/^https:\/\//i.test(f.apply_url)) return "The careers-page link must start with https://";
           return "";
@@ -1502,7 +1517,7 @@
           return {
             id: "preview", role: f.role, company: f.company, location: f.location, address: f.address, industry: f.industry,
             category: f.category, jobType: f.job_type, level: f.level, education: f.education, salaryMin: f.salary_min, salaryMax: f.salary_max,
-            openings: f.openings, phone: f.phone, whatsapp: f.whatsapp, email: f.email, skills: f.skills, shift: f.shift,
+            salary: f.salary_hidden ? "Salary not disclosed" : "", openings: f.openings, phone: f.phone, whatsapp: f.whatsapp, email: f.email, skills: f.skills, shift: f.shift,
             lastDate: f.last_date, walkinDate: f.walkin_date, walkinTime: f.walkin_time, urgent: f.urgent, description: f.description,
             applyMode: f.apply_mode, applyUrl: f.apply_url, verified: false
           };
@@ -1531,6 +1546,7 @@
           document.getElementById("j-openings").value = "1";
           document.getElementById("j-urgent").checked = false;
           document.getElementById("j-wa").checked = true;
+          jSalHide.checked = false; syncSal();
           document.getElementById("j-category").value = "Other";
           document.getElementById("j-industry").value = "Other";
           ["j-type", "j-level", "j-education"].forEach(function (id) { document.getElementById(id).selectedIndex = 0; });
@@ -1589,7 +1605,8 @@
           var lvl = { "3-6 yrs": "3-5 yrs", "6+ yrs": "5+ yrs" }[j.level] || j.level;
           pick("j-level", lvl, "Fresher"); pick("j-education", j.education, "Any");
           var r = j.salaryMin != null ? [j.salaryMin, j.salaryMax] : null;
-          set("j-smin", r ? r[0] : ""); set("j-smax", r ? r[1] : "");
+          jSalHide.checked = !r && /not disclosed/i.test(j.salary || "");
+          set("j-smin", r ? r[0] : ""); set("j-smax", r ? r[1] : ""); syncSal();
           set("j-openings", j.openings || 1); set("j-phone", j.phone); set("j-email", j.email); set("j-skills", j.skills);
           set("j-desc", j.description); set("j-shift", j.shift); set("j-lastdate", j.lastDate);
           set("j-wdate", j.walkinDate); set("j-wtime", j.walkinTime);
@@ -1600,7 +1617,7 @@
           editing = { id: j.id, key: key || "" };
           cancelEdit.hidden = false;
           previewBox.hidden = true; keyBox.hidden = true;
-          setStatus(jobPostStatus, "Editing " + j.role + ". Change what you need, then preview and save." + (j.salaryMin == null ? " Add a salary range and phone number." : ""));
+          setStatus(jobPostStatus, "Editing " + j.role + ". Change what you need, then preview and save." + (j.salaryMin == null && !jSalHide.checked ? " Add a salary range or tick Salary not disclosed." : ""));
           document.getElementById("post-job").scrollIntoView({ behavior: "smooth", block: "start" });
         }
 
