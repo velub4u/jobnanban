@@ -140,7 +140,8 @@
       .x-privacy { display: grid; gap: 8px; padding: 14px 16px; border-radius: var(--r-s); background: var(--fill-tertiary); font: var(--type-small); color: var(--text-secondary); }
       .x-privacy strong { color: var(--text-primary); }
       #acct-in-view .x-form { max-width: 720px; }
-      #account [hidden] { display: none !important; }
+      /* The hidden attribute always wins over display rules (.x-confirm, .x-key, .x-preview...) */
+      [hidden] { display: none !important; }
     </style>
   </head>
   <body>
