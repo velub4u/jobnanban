@@ -129,6 +129,12 @@
       .x-manage { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: end; max-width: 640px; }
       @media (max-width: 599px) { .x-manage { grid-template-columns: 1fr 1fr; } .x-manage .x-field { grid-column: 1 / -1; } }
       .x-sub { margin-top: 32px; }
+      .x-vbars { display: grid; grid-template-columns: repeat(14, minmax(14px, 1fr)); gap: 4px; align-items: end; height: 140px; }
+      .x-vbar { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 4px; height: 100%; font-size: var(--size-caption); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+      .x-vbar > i { display: block; width: 100%; align-self: end; min-height: 2px; border-radius: 4px 4px 0 0; background: var(--text-primary); opacity: .75; }
+      .x-vbar > span:last-child { white-space: nowrap; font-size: 10px; }
+      .x-vis-pair { margin-top: 16px; }
+      @media (max-width: 599px) { .x-vbar > span:last-child { visibility: hidden; } .x-vbar:nth-child(7n+1) > span:last-child, .x-vbar:last-child > span:last-child { visibility: visible; } }
       .x-sub > h3 { font: var(--type-heading); margin-bottom: 4px; }
       .x-sub > p.fineprint { margin-bottom: 12px; }
       .x-owner-login { max-width: 640px; }
@@ -401,6 +407,7 @@
               <label class="x-field x-wide"><span><span data-t="l_wanted">Role or skills you want</span></span><input id="u-wanted" maxlength="200" placeholder="e.g. Accounts executive, Tally, GST" /></label>
               <div class="x-wide x-privacy" id="u-privacy">
                 <p><strong data-t="priv_h">What we keep and why.</strong> <span data-t="priv_p1">We store your email, your password (encrypted by our database provider, never readable by us), and the name, mobile, city, role or skills and experience you give here, plus the jobs you save and whether job alerts are on. We use them only to run your account, keep your saved jobs and, if you turn alerts on, contact you about matching jobs. Employers do not see your profile. Your data is stored with Supabase in Mumbai, India. You can change it anytime and delete your account from My account, which removes it all.</span></p>
+                <p data-t="priv_p3">We count visits anonymously (device type, where you came from) to improve the site; no names unless you sign in.</p>
                 <p data-t="priv_p2">We don't send a confirmation email yet, so your account works straight away. Please use an email you own: we can't reset a forgotten password by email yet.</p>
               </div>
               <label class="x-check x-wide"><input type="checkbox" id="u-consent" /><span data-t="u_consent">I agree JobNanban may store the details above to run my account, as explained in the note above. I can delete my account anytime.</span></label>
@@ -692,6 +699,37 @@
           <p class="x-status" id="owner-status" aria-live="polite"></p>
           <div id="owner-content" hidden>
           <div class="links" style="margin-bottom: 8px"><button class="btn" type="button" id="owner-lock">Lock owner view</button></div>
+          <div class="x-sub" id="owner-visitors" style="margin-top: 0">
+            <h3>Visitors</h3>
+            <p class="fineprint">Counted anonymously, one device = one visitor. Your own visits from the owner view are not counted. Times in IST.</p>
+            <div class="links" style="align-items: center; margin-bottom: 8px"><button class="btn" type="button" id="vis-refresh">Refresh</button><p class="x-status" id="vis-status" aria-live="polite"></p></div>
+            <div id="vis-body" hidden>
+              <section class="stats" aria-label="Visit totals">
+                <div class="stat"><span class="stat__fig" id="vis-today-v">–</span><span class="stat__label">Views today</span></div>
+                <div class="stat"><span class="stat__fig" id="vis-today-u">–</span><span class="stat__label">Visitors today</span></div>
+                <div class="stat"><span class="stat__fig" id="vis-week-v">–</span><span class="stat__label">Views, last 7 days</span></div>
+                <div class="stat"><span class="stat__fig" id="vis-week-u">–</span><span class="stat__label">Visitors, last 7 days</span></div>
+                <div class="stat"><span class="stat__fig" id="vis-all-v">–</span><span class="stat__label">Views, all time</span></div>
+                <div class="stat"><span class="stat__fig" id="vis-all-u">–</span><span class="stat__label">Visitors, all time</span></div>
+              </section>
+              <div class="chart" style="margin-top: 16px">
+                <p class="chart__cap">Views per day, last 14 days (IST)</p>
+                <div class="x-vbars" id="vis-days" role="img" aria-label="Views per day, last 14 days"></div>
+              </div>
+              <div class="pair x-vis-pair">
+                <div class="breakdown"><p class="chart__cap">Where visitors came from</p><dl id="vis-sources"></dl></div>
+                <div class="breakdown"><p class="chart__cap">Mobile vs desktop</p><dl id="vis-devices"></dl></div>
+              </div>
+              <h3 style="margin-top: 24px; font: var(--type-heading)">Latest 50 visits</h3>
+              <p class="fineprint" id="vis-latest-empty">No visits yet.</p>
+              <div class="table-wrap" id="vis-latest-wrap" hidden>
+                <table>
+                  <thead><tr><th scope="col">Visitor</th><th scope="col">Time (IST)</th><th scope="col">Source</th><th scope="col">Device</th><th scope="col">Page</th><th scope="col">New or returning</th></tr></thead>
+                  <tbody id="vis-latest"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
           <div class="x-sub" style="margin-top: 0">
             <h3>Reported listings</h3>
             <p class="fineprint" id="owner-reports-empty">No reports.</p>
@@ -1144,7 +1182,7 @@
           }
         };
         // Account screen translations
-        [["ta", {"acct_h": "உங்கள் JobNanban கணக்கு.", "acct_sub": "வேலை தேடுபவர்களுக்கு எப்போதும் இலவசம். வேலைகளைப் பார்க்கவோ விண்ணப்பிக்கவோ கணக்கு தேவையில்லை: கணக்கு இருந்தால் சேமித்த வேலைகள் எந்த போன் அல்லது கணினியிலும் இருக்கும், வேலை அறிவிப்புகளை ஆன் அல்லது ஆஃப் செய்யலாம்.", "acct_tab_up": "கணக்கு உருவாக்கு", "acct_tab_in": "உள்நுழை", "l_email_you": "மின்னஞ்சல்", "l_password": "கடவுச்சொல்", "pw_hint": "குறைந்தது 8 எழுத்துகள்", "l_mobile": "மொபைல் எண்", "l_exp_years": "அனுபவ ஆண்டுகள்", "exp_hint": "புதியவர் என்றால் 0", "l_wanted": "நீங்கள் விரும்பும் பணி அல்லது திறமைகள்", "priv_h": "நாங்கள் என்ன சேமிக்கிறோம், ஏன்.", "priv_p1": "உங்கள் மின்னஞ்சல், கடவுச்சொல் (எங்கள் தரவுத்தள சேவையால் குறியாக்கம் செய்யப்படும், எங்களால் படிக்க முடியாது), இங்கே நீங்கள் தரும் பெயர், மொபைல், நகரம், பணி அல்லது திறமைகள், அனுபவம், நீங்கள் சேமிக்கும் வேலைகள், வேலை அறிவிப்பு ஆன்/ஆஃப் நிலை ஆகியவற்றைச் சேமிக்கிறோம். இவை உங்கள் கணக்கை இயக்க, சேமித்த வேலைகளை வைத்திருக்க, அறிவிப்புகள் ஆன் என்றால் பொருத்தமான வேலைகள் பற்றி உங்களைத் தொடர்பு கொள்ள மட்டுமே பயன்படும். முதலாளிகள் உங்கள் விவரங்களைப் பார்க்க முடியாது. தரவு இந்தியாவின் மும்பையில் Supabase-ல் சேமிக்கப்படுகிறது. எப்போது வேண்டுமானாலும் மாற்றலாம்; என் கணக்கு பகுதியில் கணக்கை நீக்கினால் அனைத்தும் நீக்கப்படும்.", "priv_p2": "இப்போது உறுதிப்படுத்தல் மின்னஞ்சல் அனுப்புவதில்லை, அதனால் கணக்கு உடனே வேலை செய்யும். உங்களுடைய மின்னஞ்சலையே பயன்படுத்துங்கள்: மறந்த கடவுச்சொல்லை இப்போது மின்னஞ்சல் மூலம் மாற்ற முடியாது.", "u_consent": "என் கணக்கை இயக்க மேலே உள்ள விவரங்களை JobNanban சேமிக்க ஒப்புக்கொள்கிறேன். எப்போது வேண்டுமானாலும் கணக்கை நீக்கலாம்.", "btn_signup": "கணக்கு உருவாக்கு", "btn_signin": "உள்நுழை", "btn_forgot": "கடவுச்சொல் மறந்துவிட்டதா?", "forgot_note": "இப்போது மின்னஞ்சல் மூலம் கடவுச்சொல்லை மாற்ற முடியாது. உங்கள் கணக்கின் மின்னஞ்சலில் இருந்து bhavanihere369@gmail.com-க்கு எழுதுங்கள்; கணக்கை நீக்கித் தருவோம், புதிய கடவுச்சொல்லுடன் மீண்டும் உருவாக்கலாம்.", "my_account": "என் கணக்கு", "signed_in_as": "உள்நுழைந்தவர்", "btn_signout": "வெளியேறு", "my_profile": "உங்கள் விவரங்கள்", "profile_need": "கணக்கை முடிக்க உங்கள் விவரங்களைச் சேர்க்கவும்.", "btn_save_profile": "விவரங்களைச் சேமி", "acct_alerts_h": "வேலை அறிவிப்புகள்", "acct_alerts_p": "அறிவிப்புகள் ஆன் என்றால், உங்கள் நகரத்தில் புதிய வேலைகள் பற்றி JobNanban உங்கள் மொபைலில் தொடர்பு கொள்ளலாம். எப்போது வேண்டுமானாலும் ஆஃப் செய்யலாம்.", "alerts_on": "வேலை அறிவிப்புகள் ஆன்", "del_h": "என் கணக்கை நீக்கு", "del_p": "இது உங்கள் கணக்கு, விவரங்கள், சேமித்த வேலைகள், வேலை அறிவிப்பு அனைத்தையும் நிரந்தரமாக நீக்கும். முதலாளிகளுக்கு நீங்கள் அனுப்பிய விண்ணப்பங்கள் அவர்களிடமே இருக்கும்.", "btn_delete": "என் கணக்கை நீக்கு", "del_sure": "உங்கள் கணக்கையும் அதிலுள்ள அனைத்தையும் நீக்கவா? இதைத் திரும்பப் பெற முடியாது.", "yes_delete": "ஆம், நீக்கு", "saved_acct_in": "உங்கள் கணக்கில் சேமிக்கப்பட்டது, எந்த போன் அல்லது கணினியிலும் பார்க்கலாம்.", "saved_acct_out": "எல்லா சாதனங்களிலும் சேமித்த வேலைகளை வைத்திருக்க இலவச கணக்கை உருவாக்குங்கள்.", "alerts_acct_note": "கணக்கு உள்ளதா? என் கணக்கு பகுதியில் வேலை அறிவிப்புகளை ஆன் அல்லது ஆஃப் செய்யுங்கள்."}], ["hi", {"acct_h": "आपका JobNanban अकाउंट।", "acct_sub": "नौकरी खोजने वालों के लिए हमेशा मुफ़्त। नौकरियाँ देखने या आवेदन करने के लिए अकाउंट ज़रूरी नहीं: अकाउंट से आपकी सहेजी नौकरियाँ हर फ़ोन या कंप्यूटर पर रहती हैं और आप जॉब अलर्ट चालू या बंद कर सकते हैं।", "acct_tab_up": "अकाउंट बनाएँ", "acct_tab_in": "साइन इन", "l_email_you": "ईमेल", "l_password": "पासवर्ड", "pw_hint": "कम से कम 8 अक्षर", "l_mobile": "मोबाइल नंबर", "l_exp_years": "अनुभव (साल)", "exp_hint": "फ्रेशर हैं तो 0", "l_wanted": "आप कौन सा काम या स्किल चाहते हैं", "priv_h": "हम क्या रखते हैं और क्यों।", "priv_p1": "हम आपका ईमेल, पासवर्ड (हमारे डेटाबेस प्रदाता द्वारा एन्क्रिप्ट, हम इसे पढ़ नहीं सकते), और यहाँ दिया नाम, मोबाइल, शहर, काम या स्किल और अनुभव रखते हैं, साथ में आपकी सहेजी नौकरियाँ और जॉब अलर्ट चालू है या नहीं। इनका उपयोग केवल आपका अकाउंट चलाने, सहेजी नौकरियाँ रखने और अलर्ट चालू होने पर मिलती-जुलती नौकरियों के बारे में आपसे संपर्क करने के लिए होता है। नियोक्ता आपकी प्रोफ़ाइल नहीं देखते। डेटा मुंबई, भारत में Supabase पर रखा जाता है। आप इसे कभी भी बदल सकते हैं, और मेरा अकाउंट में अकाउंट हटाने पर सब कुछ हट जाता है।", "priv_p2": "अभी हम पुष्टि ईमेल नहीं भेजते, इसलिए अकाउंट तुरंत काम करता है। कृपया अपना ही ईमेल इस्तेमाल करें: भूला पासवर्ड अभी ईमेल से रीसेट नहीं हो सकता।", "u_consent": "मैं सहमत हूँ कि JobNanban मेरा अकाउंट चलाने के लिए ऊपर दी जानकारी रख सकता है, जैसा ऊपर बताया गया है। मैं कभी भी अपना अकाउंट हटा सकता/सकती हूँ।", "btn_signup": "अकाउंट बनाएँ", "btn_signin": "साइन इन", "btn_forgot": "पासवर्ड भूल गए?", "forgot_note": "अभी हम ईमेल से पासवर्ड रीसेट नहीं कर सकते। अपने अकाउंट वाले ईमेल से bhavanihere369@gmail.com पर लिखें, हम अकाउंट हटा देंगे ताकि आप नए पासवर्ड से फिर बना सकें।", "my_account": "मेरा अकाउंट", "signed_in_as": "साइन इन:", "btn_signout": "साइन आउट", "my_profile": "आपकी प्रोफ़ाइल", "profile_need": "अकाउंट पूरा करने के लिए अपनी जानकारी जोड़ें।", "btn_save_profile": "प्रोफ़ाइल सहेजें", "acct_alerts_h": "जॉब अलर्ट", "acct_alerts_p": "अलर्ट चालू होने पर JobNanban आपके शहर की नई नौकरियों के बारे में आपके मोबाइल पर संपर्क कर सकता है। कभी भी बंद करें।", "alerts_on": "जॉब अलर्ट चालू", "del_h": "मेरा अकाउंट हटाएँ", "del_p": "इससे आपका अकाउंट, प्रोफ़ाइल, सहेजी नौकरियाँ और जॉब अलर्ट हमेशा के लिए हट जाएँगे। नियोक्ताओं को भेजे आवेदन उनके पास रहेंगे।", "btn_delete": "मेरा अकाउंट हटाएँ", "del_sure": "अपना अकाउंट और उसमें सब कुछ हटाएँ? इसे वापस नहीं लाया जा सकता।", "yes_delete": "हाँ, हटाएँ", "saved_acct_in": "आपके अकाउंट में सहेजा गया, किसी भी फ़ोन या कंप्यूटर पर देखें।", "saved_acct_out": "सभी डिवाइस पर सहेजी नौकरियाँ रखने के लिए मुफ़्त अकाउंट बनाएँ।", "alerts_acct_note": "अकाउंट है? मेरा अकाउंट में जॉब अलर्ट चालू या बंद करें।"}]].forEach(function (pair) {
+        [["ta", {"acct_h": "உங்கள் JobNanban கணக்கு.", "acct_sub": "வேலை தேடுபவர்களுக்கு எப்போதும் இலவசம். வேலைகளைப் பார்க்கவோ விண்ணப்பிக்கவோ கணக்கு தேவையில்லை: கணக்கு இருந்தால் சேமித்த வேலைகள் எந்த போன் அல்லது கணினியிலும் இருக்கும், வேலை அறிவிப்புகளை ஆன் அல்லது ஆஃப் செய்யலாம்.", "acct_tab_up": "கணக்கு உருவாக்கு", "acct_tab_in": "உள்நுழை", "l_email_you": "மின்னஞ்சல்", "l_password": "கடவுச்சொல்", "pw_hint": "குறைந்தது 8 எழுத்துகள்", "l_mobile": "மொபைல் எண்", "l_exp_years": "அனுபவ ஆண்டுகள்", "exp_hint": "புதியவர் என்றால் 0", "l_wanted": "நீங்கள் விரும்பும் பணி அல்லது திறமைகள்", "priv_h": "நாங்கள் என்ன சேமிக்கிறோம், ஏன்.", "priv_p1": "உங்கள் மின்னஞ்சல், கடவுச்சொல் (எங்கள் தரவுத்தள சேவையால் குறியாக்கம் செய்யப்படும், எங்களால் படிக்க முடியாது), இங்கே நீங்கள் தரும் பெயர், மொபைல், நகரம், பணி அல்லது திறமைகள், அனுபவம், நீங்கள் சேமிக்கும் வேலைகள், வேலை அறிவிப்பு ஆன்/ஆஃப் நிலை ஆகியவற்றைச் சேமிக்கிறோம். இவை உங்கள் கணக்கை இயக்க, சேமித்த வேலைகளை வைத்திருக்க, அறிவிப்புகள் ஆன் என்றால் பொருத்தமான வேலைகள் பற்றி உங்களைத் தொடர்பு கொள்ள மட்டுமே பயன்படும். முதலாளிகள் உங்கள் விவரங்களைப் பார்க்க முடியாது. தரவு இந்தியாவின் மும்பையில் Supabase-ல் சேமிக்கப்படுகிறது. எப்போது வேண்டுமானாலும் மாற்றலாம்; என் கணக்கு பகுதியில் கணக்கை நீக்கினால் அனைத்தும் நீக்கப்படும்.", "priv_p3": "தளத்தை மேம்படுத்த வருகைகளை அநாமதேயமாக எண்ணுகிறோம் (சாதன வகை, நீங்கள் எங்கிருந்து வந்தீர்கள்); நீங்கள் உள்நுழைந்தால் மட்டுமே பெயர் தெரியும்.", "priv_p2": "இப்போது உறுதிப்படுத்தல் மின்னஞ்சல் அனுப்புவதில்லை, அதனால் கணக்கு உடனே வேலை செய்யும். உங்களுடைய மின்னஞ்சலையே பயன்படுத்துங்கள்: மறந்த கடவுச்சொல்லை இப்போது மின்னஞ்சல் மூலம் மாற்ற முடியாது.", "u_consent": "என் கணக்கை இயக்க மேலே உள்ள விவரங்களை JobNanban சேமிக்க ஒப்புக்கொள்கிறேன். எப்போது வேண்டுமானாலும் கணக்கை நீக்கலாம்.", "btn_signup": "கணக்கு உருவாக்கு", "btn_signin": "உள்நுழை", "btn_forgot": "கடவுச்சொல் மறந்துவிட்டதா?", "forgot_note": "இப்போது மின்னஞ்சல் மூலம் கடவுச்சொல்லை மாற்ற முடியாது. உங்கள் கணக்கின் மின்னஞ்சலில் இருந்து bhavanihere369@gmail.com-க்கு எழுதுங்கள்; கணக்கை நீக்கித் தருவோம், புதிய கடவுச்சொல்லுடன் மீண்டும் உருவாக்கலாம்.", "my_account": "என் கணக்கு", "signed_in_as": "உள்நுழைந்தவர்", "btn_signout": "வெளியேறு", "my_profile": "உங்கள் விவரங்கள்", "profile_need": "கணக்கை முடிக்க உங்கள் விவரங்களைச் சேர்க்கவும்.", "btn_save_profile": "விவரங்களைச் சேமி", "acct_alerts_h": "வேலை அறிவிப்புகள்", "acct_alerts_p": "அறிவிப்புகள் ஆன் என்றால், உங்கள் நகரத்தில் புதிய வேலைகள் பற்றி JobNanban உங்கள் மொபைலில் தொடர்பு கொள்ளலாம். எப்போது வேண்டுமானாலும் ஆஃப் செய்யலாம்.", "alerts_on": "வேலை அறிவிப்புகள் ஆன்", "del_h": "என் கணக்கை நீக்கு", "del_p": "இது உங்கள் கணக்கு, விவரங்கள், சேமித்த வேலைகள், வேலை அறிவிப்பு அனைத்தையும் நிரந்தரமாக நீக்கும். முதலாளிகளுக்கு நீங்கள் அனுப்பிய விண்ணப்பங்கள் அவர்களிடமே இருக்கும்.", "btn_delete": "என் கணக்கை நீக்கு", "del_sure": "உங்கள் கணக்கையும் அதிலுள்ள அனைத்தையும் நீக்கவா? இதைத் திரும்பப் பெற முடியாது.", "yes_delete": "ஆம், நீக்கு", "saved_acct_in": "உங்கள் கணக்கில் சேமிக்கப்பட்டது, எந்த போன் அல்லது கணினியிலும் பார்க்கலாம்.", "saved_acct_out": "எல்லா சாதனங்களிலும் சேமித்த வேலைகளை வைத்திருக்க இலவச கணக்கை உருவாக்குங்கள்.", "alerts_acct_note": "கணக்கு உள்ளதா? என் கணக்கு பகுதியில் வேலை அறிவிப்புகளை ஆன் அல்லது ஆஃப் செய்யுங்கள்."}], ["hi", {"acct_h": "आपका JobNanban अकाउंट।", "acct_sub": "नौकरी खोजने वालों के लिए हमेशा मुफ़्त। नौकरियाँ देखने या आवेदन करने के लिए अकाउंट ज़रूरी नहीं: अकाउंट से आपकी सहेजी नौकरियाँ हर फ़ोन या कंप्यूटर पर रहती हैं और आप जॉब अलर्ट चालू या बंद कर सकते हैं।", "acct_tab_up": "अकाउंट बनाएँ", "acct_tab_in": "साइन इन", "l_email_you": "ईमेल", "l_password": "पासवर्ड", "pw_hint": "कम से कम 8 अक्षर", "l_mobile": "मोबाइल नंबर", "l_exp_years": "अनुभव (साल)", "exp_hint": "फ्रेशर हैं तो 0", "l_wanted": "आप कौन सा काम या स्किल चाहते हैं", "priv_h": "हम क्या रखते हैं और क्यों।", "priv_p1": "हम आपका ईमेल, पासवर्ड (हमारे डेटाबेस प्रदाता द्वारा एन्क्रिप्ट, हम इसे पढ़ नहीं सकते), और यहाँ दिया नाम, मोबाइल, शहर, काम या स्किल और अनुभव रखते हैं, साथ में आपकी सहेजी नौकरियाँ और जॉब अलर्ट चालू है या नहीं। इनका उपयोग केवल आपका अकाउंट चलाने, सहेजी नौकरियाँ रखने और अलर्ट चालू होने पर मिलती-जुलती नौकरियों के बारे में आपसे संपर्क करने के लिए होता है। नियोक्ता आपकी प्रोफ़ाइल नहीं देखते। डेटा मुंबई, भारत में Supabase पर रखा जाता है। आप इसे कभी भी बदल सकते हैं, और मेरा अकाउंट में अकाउंट हटाने पर सब कुछ हट जाता है।", "priv_p3": "साइट बेहतर बनाने के लिए हम विज़िट गुमनाम रूप से गिनते हैं (डिवाइस का प्रकार, आप कहाँ से आए); साइन इन किए बिना कोई नाम नहीं।", "priv_p2": "अभी हम पुष्टि ईमेल नहीं भेजते, इसलिए अकाउंट तुरंत काम करता है। कृपया अपना ही ईमेल इस्तेमाल करें: भूला पासवर्ड अभी ईमेल से रीसेट नहीं हो सकता।", "u_consent": "मैं सहमत हूँ कि JobNanban मेरा अकाउंट चलाने के लिए ऊपर दी जानकारी रख सकता है, जैसा ऊपर बताया गया है। मैं कभी भी अपना अकाउंट हटा सकता/सकती हूँ।", "btn_signup": "अकाउंट बनाएँ", "btn_signin": "साइन इन", "btn_forgot": "पासवर्ड भूल गए?", "forgot_note": "अभी हम ईमेल से पासवर्ड रीसेट नहीं कर सकते। अपने अकाउंट वाले ईमेल से bhavanihere369@gmail.com पर लिखें, हम अकाउंट हटा देंगे ताकि आप नए पासवर्ड से फिर बना सकें।", "my_account": "मेरा अकाउंट", "signed_in_as": "साइन इन:", "btn_signout": "साइन आउट", "my_profile": "आपकी प्रोफ़ाइल", "profile_need": "अकाउंट पूरा करने के लिए अपनी जानकारी जोड़ें।", "btn_save_profile": "प्रोफ़ाइल सहेजें", "acct_alerts_h": "जॉब अलर्ट", "acct_alerts_p": "अलर्ट चालू होने पर JobNanban आपके शहर की नई नौकरियों के बारे में आपके मोबाइल पर संपर्क कर सकता है। कभी भी बंद करें।", "alerts_on": "जॉब अलर्ट चालू", "del_h": "मेरा अकाउंट हटाएँ", "del_p": "इससे आपका अकाउंट, प्रोफ़ाइल, सहेजी नौकरियाँ और जॉब अलर्ट हमेशा के लिए हट जाएँगे। नियोक्ताओं को भेजे आवेदन उनके पास रहेंगे।", "btn_delete": "मेरा अकाउंट हटाएँ", "del_sure": "अपना अकाउंट और उसमें सब कुछ हटाएँ? इसे वापस नहीं लाया जा सकता।", "yes_delete": "हाँ, हटाएँ", "saved_acct_in": "आपके अकाउंट में सहेजा गया, किसी भी फ़ोन या कंप्यूटर पर देखें।", "saved_acct_out": "सभी डिवाइस पर सहेजी नौकरियाँ रखने के लिए मुफ़्त अकाउंट बनाएँ।", "alerts_acct_note": "अकाउंट है? मेरा अकाउंट में जॉब अलर्ट चालू या बंद करें।"}]].forEach(function (pair) {
           var d = T[pair[0]]; if (!d) return; Object.keys(pair[1]).forEach(function (k) { d[k] = pair[1][k]; });
         });
         function t(k, en) { var d = T[LANG]; return (d && d[k]) || en; }
@@ -1854,7 +1892,8 @@
           document.getElementById("owner-login").hidden = !!state.isOwner;
           document.getElementById("owner-content").hidden = !state.isOwner;
           if (ownerNotice) { setStatus(ownerStatus, ownerNotice, true); ownerNotice = ""; }
-          if (!state.isOwner) return;
+          if (!state.isOwner) { visLoaded = false; return; }
+          if (!visLoaded) { visLoaded = true; loadVisitors(); }
           var reps = state.reported || [], tb = document.getElementById("owner-reports");
           tb.innerHTML = "";
           document.getElementById("owner-reports-empty").hidden = reps.length > 0;
@@ -2178,6 +2217,116 @@
           });
         }
 
+        // ---------- Visitors (owner view) ----------
+        var visLoaded = false;
+        function visTime(s) {
+          var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(s || "");
+          if (!m) return s || "";
+          var h = Number(m[4]), ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12;
+          return Number(m[3]) + " " + MONTHS[Number(m[2]) - 1] + ", " + h + ":" + m[5] + " " + ap;
+        }
+        function fillBreakdown(id, rows, total) {
+          var dl = document.getElementById(id); dl.innerHTML = "";
+          if (!rows.length) { var r0 = el("div", "row"); r0.appendChild(el("dt", null, "No visits yet")); r0.appendChild(el("dd", null, "0")); dl.appendChild(r0); return; }
+          rows.forEach(function (x) {
+            var row = el("div", "row");
+            var dt = el("dt", null, x.name ? x.name.charAt(0).toUpperCase() + x.name.slice(1) : "Unknown");
+            dt.appendChild(el("small", null, plural(x.visitors, "visitor", "visitors")));
+            row.appendChild(dt);
+            row.appendChild(el("dd", null, x.views + (total ? " · " + Math.round(x.views * 100 / total) + "%" : "")));
+            dl.appendChild(row);
+          });
+        }
+        function renderVisitors(d) {
+          document.getElementById("vis-body").hidden = false;
+          [["today", "vis-today"], ["week", "vis-week"], ["all", "vis-all"]].forEach(function (k) {
+            var o = d[k[0]] || {};
+            document.getElementById(k[1] + "-v").textContent = Number(o.views || 0).toLocaleString("en-IN");
+            document.getElementById(k[1] + "-u").textContent = Number(o.visitors || 0).toLocaleString("en-IN");
+          });
+          var days = d.days || [], max = 1, box = document.getElementById("vis-days");
+          days.forEach(function (x) { if (x.views > max) max = x.views; });
+          box.innerHTML = "";
+          box.setAttribute("aria-label", "Views per day, last 14 days: " + days.map(function (x) { return fmtDate(x.date) + " " + x.views; }).join(", "));
+          days.forEach(function (x) {
+            var b = el("div", "x-vbar"); b.title = fmtDate(x.date) + ": " + plural(x.views, "view", "views") + ", " + plural(x.visitors, "visitor", "visitors");
+            b.appendChild(el("span", null, String(x.views)));
+            var bar = el("i"); bar.style.height = Math.max(2, Math.round(x.views * 100 / max)) + "%"; b.appendChild(bar);
+            var m = /^\d{4}-(\d{2})-(\d{2})/.exec(x.date || "");
+            b.appendChild(el("span", null, m ? Number(m[2]) + "/" + Number(m[1]) : ""));
+            box.appendChild(b);
+          });
+          var allViews = (d.all && d.all.views) || 0;
+          fillBreakdown("vis-sources", d.sources || [], allViews);
+          fillBreakdown("vis-devices", d.devices || [], allViews);
+          var rows = d.latest || [], tb = document.getElementById("vis-latest");
+          tb.innerHTML = "";
+          document.getElementById("vis-latest-empty").hidden = rows.length > 0;
+          document.getElementById("vis-latest-wrap").hidden = !rows.length;
+          rows.forEach(function (v) {
+            var tr = el("tr");
+            var who = v.signedIn ? (v.name || "Signed-in seeker") : "Anonymous visitor #" + v.deviceShort;
+            var th = el("th", null, who); th.scope = "row";
+            if (v.signedIn && v.email) th.appendChild(el("small", null, v.email));
+            tr.appendChild(th);
+            tr.appendChild(el("td", "muted", visTime(v.at)));
+            var src = el("td", null, v.source);
+            if (v.refHost && v.source === "Other") src.appendChild(el("small", null, v.refHost));
+            tr.appendChild(src);
+            var dv = el("td", null, (v.deviceType ? v.deviceType.charAt(0).toUpperCase() + v.deviceType.slice(1) : "Unknown"));
+            dv.appendChild(el("small", null, v.browser || ""));
+            tr.appendChild(dv);
+            tr.appendChild(el("td", null, v.page));
+            var nr = el("td"); nr.appendChild(el("span", v.returning ? "chip chip--solid" : "chip", v.returning ? "Returning" : "New")); tr.appendChild(nr);
+            tb.appendChild(tr);
+          });
+        }
+        function loadVisitors() {
+          var st = document.getElementById("vis-status"), rb = document.getElementById("vis-refresh");
+          if (!app()) return;
+          rb.disabled = true; setStatus(st, "Loading visitors…");
+          call("jn_owner_views", {}).then(function (r) {
+            if (r.outcome !== "ok") { setStatus(st, r.refusal, true); return; }
+            setStatus(st, ""); renderVisitors(r.data || {});
+          }, function (err) { setStatus(st, errorText(err), true); })
+            .then(function () { rb.disabled = false; });
+        }
+        document.getElementById("vis-refresh").addEventListener("click", loadVisitors);
+
+        // ---------- Visit log: one anonymous row per page load (and per job link opened) ----------
+        // Fire-and-forget: any failure is ignored and never touches the page. Skipped in the owner view.
+        // Sent through the account client, so a signed-in seeker's access token lets the database set user_id itself.
+        function logView() {
+          try {
+            if (getOwnerPass() || location.hash === "#owner") return;
+            var ref = "";
+            try {
+              if (document.referrer) {
+                var rh = new URL(document.referrer).hostname || "";
+                if (rh && rh !== location.hostname) ref = rh;
+              }
+            } catch (e) {}
+            var utm = "";
+            try { utm = new URLSearchParams(location.search).get("utm_source") || ""; } catch (e) {}
+            var input = {
+              device: DEVICE, path: (location.hash || "").slice(0, 120), ref: ref.slice(0, 100), utm: utm.slice(0, 40),
+              w: (window.screen && screen.width) || window.innerWidth || null,
+              lang: (navigator.language || "").slice(0, 16), ua: (navigator.userAgent || "").slice(0, 400),
+              owner: lsGet("jn-owner-device") === "1"
+            };
+            var client = authSb || sb;
+            if (!client) return;
+            var send = function () { try { Promise.resolve(client.rpc("jn_log_view", { p: input })).catch(function () {}); } catch (e) {} };
+            if (authSb && authSb.auth) Promise.resolve(authSb.auth.getSession()).then(send, send);
+            else send();
+          } catch (e) {}
+        }
+        var lastLoggedHash = null;
+        function logJobView() {
+          var h = location.hash || "";
+          if (/^#job-/.test(h) && h !== lastLoggedHash) { lastLoggedHash = h; logView(); }
+        }
+
         // ---------- Start ----------
         function openFromHash() {
           var m = /^#job-(.+)$/.exec(location.hash || "");
@@ -2188,7 +2337,7 @@
           var c = document.getElementById("job-" + id);
           if (c) c.scrollIntoView({ block: "center" });
         }
-        window.addEventListener("hashchange", function () { openFromHash(); renderOwner(); if (location.hash === "#owner") showOwner(); });
+        window.addEventListener("hashchange", function () { openFromHash(); renderOwner(); if (location.hash === "#owner") showOwner(); logJobView(); });
         function showOwner() {
           var sec = document.getElementById("owner");
           sec.hidden = false;
@@ -2206,6 +2355,7 @@
           call("jn_owner_check", {}).then(function (r) {
             if (r.outcome !== "ok") { setOwnerPass(""); setStatus(ownerStatus, r.refusal, true); return; }
             ownerPass.value = "";
+            lsSet("jn-owner-device", "1");
             return API.load().then(function (res) { if (handle(res, ownerStatus)) setStatus(ownerStatus, "Owner view is open in this tab."); });
           }, function (err) { setOwnerPass(""); setStatus(ownerStatus, errorText(err), true); })
             .then(function () { ownerOpen.disabled = false; });
@@ -2213,13 +2363,15 @@
         ownerPass.addEventListener("keydown", function (e) { if (e.key === "Enter") ownerOpen.click(); });
         document.getElementById("owner-lock").addEventListener("click", function () {
           setOwnerPass("");
-          state.isOwner = false; state.alerts = []; state.reported = [];
+          state.isOwner = false; state.alerts = []; state.reported = []; visLoaded = false;
           render();
           reload();
           setStatus(ownerStatus, "Owner view locked.");
         });
         applyLang(store.get("jn-lang", "en"));
         startAccount();
+        lastLoggedHash = location.hash || "";
+        setTimeout(logView, 0);
         if (location.hash === "#owner") showOwner();
         if (!app()) {
           var off = errorText({ code: "offline" });
