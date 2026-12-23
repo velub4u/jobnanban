@@ -138,6 +138,13 @@
       .x-sub > h3 { font: var(--type-heading); margin-bottom: 4px; }
       .x-sub > p.fineprint { margin-bottom: 12px; }
       .x-owner-login { max-width: 640px; }
+      .x-pedit { padding: 16px 0; border-bottom: 1px solid var(--stroke-secondary); }
+      .x-pedit:first-child { padding-top: 0; }
+      .x-pedit:last-child { border-bottom: 0; }
+      .x-pedit h4 { font: var(--type-label); margin: 0; }
+      .x-pedit .table-wrap { margin-top: 8px; }
+      .x-pedit td { overflow-wrap: anywhere; white-space: pre-line; }
+      .x-pedit .links { margin-top: 10px; }
       /* Accounts */
       .x-tabs { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 16px; border-radius: var(--r-pill); background: var(--fill-tertiary); }
       .x-tabs button { min-height: var(--tap); padding: 0 18px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--text-secondary); font: var(--type-label); cursor: pointer; }
@@ -730,7 +737,13 @@
               </div>
             </div>
           </div>
-          <div class="x-sub" style="margin-top: 0">
+          <div class="x-sub" id="owner-edits-sec" style="margin-top: 0">
+            <h3>Pending edits</h3>
+            <p class="fineprint">Employers' changes to their jobs wait here. The live job stays as it was until you approve. Approve keeps the Verified badge as it is. Times in IST.</p>
+            <p class="fineprint" id="owner-edits-empty">No edits waiting.</p>
+            <div id="owner-edits"></div>
+          </div>
+          <div class="x-sub">
             <h3>Reported listings</h3>
             <p class="fineprint" id="owner-reports-empty">No reports.</p>
             <div class="table-wrap" id="owner-reports-wrap" hidden>
@@ -817,12 +830,17 @@
         }
         var API = {
           load: function () {
-            return call("jn_get_state", {}).then(function (r) {
+            var edits = getOwnerPass() ? call("jn_owner_edits", {}).then(function (r) {
+              return r.outcome === "ok" && r.data && r.data.edits ? r.data.edits : null;
+            }, function () { return null; }) : Promise.resolve(null);
+            return Promise.all([call("jn_get_state", {}), edits]).then(function (both) {
+              var r = both[0];
               if (r.outcome !== "ok") return r;
               var d = r.data || {};
               if (!d.isOwner && getOwnerPass()) { setOwnerPass(""); ownerNotice = "That owner passcode did not work."; }
               return { outcome: "saved", data: { jobs: d.jobs || [], offers: d.offers || [], isOwner: !!d.isOwner,
-                myAlerts: d.myAlerts || [], alerts: d.alerts || [], reported: d.reported || [] } };
+                myAlerts: d.myAlerts || [], alerts: d.alerts || [], reported: d.reported || [],
+                pendingEdits: d.isOwner ? both[1] : null } };
             });
           },
           run: function (action, input) {
@@ -1128,7 +1146,7 @@
             call: "அழை", email: "மின்னஞ்சல்", email_cv: "CV மின்னஞ்சல் செய்", save: "சேமி", saved: "சேமித்தது", share: "பகிர்", report: "புகார்", details: "விவரங்கள்", hide_details: "விவரங்களை மறை",
             urgent: "அவசரம்", verified: "சரிபார்க்கப்பட்ட முதலாளி", posted_today: "இன்று பதிவிட்டது", day_ago: "1 நாள் முன்", days_ago: "{n} நாட்களுக்கு முன்",
             copy_link: "இணைப்பை நகலெடு", wa_share: "WhatsApp-இல் பகிர்", link_copied: "இணைப்பு நகலெடுக்கப்பட்டது.", jobs_n: "{n} வேலைகள்", jobs_of: "{n} / {t} வேலைகள்",
-            remove: "நீக்கு", view: "வேலையைப் பார்", closed_note: "இனி பட்டியலில் இல்லை", edit: "திருத்து", all: "அனைத்தும்",
+            edit_sent: "உங்கள் மாற்றங்கள் சரிபார்ப்புக்கு அனுப்பப்பட்டன. ஒப்புதல் கிடைத்ததும் தெரியும்.", remove: "நீக்கு", view: "வேலையைப் பார்", closed_note: "இனி பட்டியலில் இல்லை", edit: "திருத்து", all: "அனைத்தும்",
             cat_Sales: "விற்பனை", cat_Driver: "ஓட்டுநர்", cat_Delivery: "டெலிவரி", cat_Manufacturing: "உற்பத்தி", cat_Accounts: "கணக்கு", cat_Healthcare: "மருத்துவம்",
             cat_Teaching: "ஆசிரியர்", cat_Retail: "சில்லறை", "cat_Walk-ins": "அரசு பாணி Walk-in"
           },
@@ -1175,7 +1193,7 @@
             call: "कॉल", email: "ईमेल", email_cv: "CV ईमेल करें", save: "सहेजें", saved: "सहेजा", share: "शेयर", report: "रिपोर्ट", details: "विवरण", hide_details: "विवरण छिपाएँ",
             urgent: "तुरंत", verified: "सत्यापित नियोक्ता", posted_today: "आज पोस्ट किया", day_ago: "1 दिन पहले", days_ago: "{n} दिन पहले",
             copy_link: "लिंक कॉपी करें", wa_share: "WhatsApp पर शेयर करें", link_copied: "लिंक कॉपी हो गया।", jobs_n: "{n} नौकरियाँ", jobs_of: "{t} में से {n} नौकरियाँ",
-            remove: "हटाएँ", view: "नौकरी देखें", closed_note: "अब लिस्ट में नहीं", edit: "बदलें", all: "सभी",
+            edit_sent: "आपके बदलाव जाँच के लिए भेज दिए गए हैं और मंज़ूरी के बाद दिखेंगे।", remove: "हटाएँ", view: "नौकरी देखें", closed_note: "अब लिस्ट में नहीं", edit: "बदलें", all: "सभी",
             cat_Sales: "सेल्स", cat_Driver: "ड्राइवर", cat_Delivery: "डिलीवरी", cat_Manufacturing: "मैन्युफ़ैक्चरिंग", cat_Accounts: "अकाउंट्स", cat_Healthcare: "हेल्थकेयर",
             cat_Teaching: "टीचिंग", cat_Retail: "रिटेल", "cat_Walk-ins": "सरकारी तरह के वॉक-इन"
           }
@@ -1741,14 +1759,29 @@
           if (err) return setStatus(publishStatus, err, true);
           if (editing) {
             f.job_id = editing.id; f.key = editing.key;
-            run("update_job", f, publishStatus, jSubmit).then(function (ok) {
-              if (!ok) return;
-              var id = editing.id;
+            if (!app()) return setStatus(publishStatus, errorText({ code: "offline" }), true);
+            var editId = editing.id;
+            jSubmit.disabled = true;
+            setStatus(publishStatus, "Saving…");
+            call("jn_update_job", f).then(function (r) {
+              if (r.outcome !== "ok") { setStatus(publishStatus, r.refusal || "That could not be done.", true); return; }
+              var pending = !(r.data && r.data.pending === false);
               resetForm();
+              setStatus(publishStatus, "");
+              if (pending) {
+                setStatus(jobPostStatus, t("edit_sent", "Your changes are sent for review and will appear once approved."));
+                document.getElementById("post-job").scrollIntoView({ behavior: "smooth", block: "start" });
+                reload();
+                return;
+              }
               setStatus(jobPostStatus, "Your changes are live.");
-              var c = document.getElementById("job-" + id);
-              if (c) c.scrollIntoView({ behavior: "smooth", block: "center" });
-            });
+              return API.load().then(function (res) {
+                handle(res, jobsStatus);
+                var c = document.getElementById("job-" + editId);
+                if (c) c.scrollIntoView({ behavior: "smooth", block: "center" });
+              });
+            }, function (err) { setStatus(publishStatus, errorText(err), true); })
+              .then(function () { jSubmit.disabled = false; });
             return;
           }
           f.id = jobId; f.key = jobKey;
@@ -1893,6 +1926,7 @@
           if (ownerNotice) { setStatus(ownerStatus, ownerNotice, true); ownerNotice = ""; }
           if (!state.isOwner) { visLoaded = false; return; }
           if (!visLoaded) { visLoaded = true; loadVisitors(); }
+          renderPendingEdits();
           var reps = state.reported || [], tb = document.getElementById("owner-reports");
           tb.innerHTML = "";
           document.getElementById("owner-reports-empty").hidden = reps.length > 0;
@@ -1933,6 +1967,61 @@
             var rb = button("Remove", function () { run("remove_alert", { id: s.id }, ownerStatus, rb); });
             act.appendChild(rb); tr.appendChild(act);
             ab.appendChild(tr);
+          });
+        }
+
+        // ---------- Pending edits (owner view) ----------
+        var EDIT_LABELS = { company: "Company", role: "Job title", location: "City", address: "Address", industry: "Industry",
+          category: "Category", job_type: "Job type", level: "Experience", education: "Education", salary: "Salary",
+          openings: "Openings", phone: "Phone", whatsapp: "WhatsApp", email: "Email", skills: "Skills", shift: "Shift",
+          last_date: "Last date to apply", walkin_date: "Walk-in date", walkin_time: "Walk-in time", urgent: "Urgent",
+          description: "Description", apply_mode: "How to apply", apply_url: "Careers-page link" };
+        var MODE_LABELS = { contact: "Call or email the employer", link: "Company careers page", here: "Apply on JobNanban" };
+        function editValue(field, val) {
+          if (val === true) return "Yes";
+          if (val === false) return "No";
+          if (val == null || val === "") return "(blank)";
+          if (field === "apply_mode") return MODE_LABELS[val] || String(val);
+          if (/_date$/.test(field)) return fmtDate(String(val));
+          return String(val);
+        }
+        function renderPendingEdits() {
+          var list = state.pendingEdits, box = document.getElementById("owner-edits"), empty = document.getElementById("owner-edits-empty");
+          box.innerHTML = "";
+          if (!list) { empty.hidden = false; empty.textContent = "Could not load pending edits. Reload the page to try again."; return; }
+          empty.textContent = "No edits waiting.";
+          empty.hidden = list.length > 0;
+          list.forEach(function (e) {
+            var item = el("div", "x-pedit");
+            item.appendChild(el("h4", null, e.role + " · " + e.company));
+            item.appendChild(el("p", "fineprint", e.location + " · sent " + visTime(e.submittedAt)));
+            var changes = e.changes || [];
+            if (!changes.length) item.appendChild(el("p", "fineprint", "No fields differ from the live job."));
+            else {
+              var wrap = el("div", "table-wrap"), table = el("table"), thead = el("thead"), hr = el("tr");
+              ["Field", "Now", "Proposed"].forEach(function (h) { var th = el("th", null, h); th.scope = "col"; hr.appendChild(th); });
+              thead.appendChild(hr); table.appendChild(thead);
+              var tb = el("tbody");
+              changes.forEach(function (c) {
+                var tr = el("tr");
+                var th = el("th", null, EDIT_LABELS[c.field] || c.field); th.scope = "row"; tr.appendChild(th);
+                var o = el("td", "muted", editValue(c.field, c.old)); o.setAttribute("data-label", "Now"); tr.appendChild(o);
+                var n = el("td", null, editValue(c.field, c.new)); n.setAttribute("data-label", "Proposed"); tr.appendChild(n);
+                tb.appendChild(tr);
+              });
+              table.appendChild(tb); wrap.appendChild(table); item.appendChild(wrap);
+            }
+            var row = el("div", "links"), st = el("p", "x-status");
+            st.setAttribute("aria-live", "polite");
+            var ab = button("Approve", function () {
+              run("review_edit", { job_id: e.jobId, approve: true }, st, ab).then(function (ok) { if (ok) setStatus(ownerStatus, "Edit approved: " + e.role + " is updated."); });
+            });
+            var rb = button("Reject", function () {
+              run("review_edit", { job_id: e.jobId, approve: false }, st, rb).then(function (ok) { if (ok) setStatus(ownerStatus, "Edit rejected: " + e.role + " stays as it was."); });
+            });
+            row.appendChild(ab); row.appendChild(rb);
+            item.appendChild(row); item.appendChild(st);
+            box.appendChild(item);
           });
         }
 
@@ -2362,7 +2451,7 @@
         ownerPass.addEventListener("keydown", function (e) { if (e.key === "Enter") ownerOpen.click(); });
         document.getElementById("owner-lock").addEventListener("click", function () {
           setOwnerPass("");
-          state.isOwner = false; state.alerts = []; state.reported = []; visLoaded = false;
+          state.isOwner = false; state.alerts = []; state.reported = []; state.pendingEdits = null; visLoaded = false;
           render();
           reload();
           setStatus(ownerStatus, "Owner view locked.");
